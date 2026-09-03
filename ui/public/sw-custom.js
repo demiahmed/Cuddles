@@ -69,7 +69,7 @@ self.addEventListener('push', function(event) {
     title: 'Cuddles Notification',
     body: 'You have a new notification',
     icon: '/static/icons/notification-icon.png',
-    badge: '/static/icons/notification-badge-24.svg',
+    badge: '/static/icons/notification-badge.png',
     tag: 'cuddles-notification',
     requireInteraction: false,
     silent: false,
@@ -90,6 +90,11 @@ self.addEventListener('push', function(event) {
       if (pushData.title) notificationData.title = pushData.title;
       if (pushData.body) notificationData.body = pushData.body;
       if (pushData.icon) notificationData.icon = pushData.icon;
+      if (pushData.badge) notificationData.badge = pushData.badge;
+      if (pushData.tag) notificationData.tag = pushData.tag;
+      if (typeof pushData.requireInteraction === 'boolean') notificationData.requireInteraction = pushData.requireInteraction;
+      if (typeof pushData.renotify === 'boolean') notificationData.renotify = pushData.renotify;
+      if (pushData.timestamp) notificationData.timestamp = pushData.timestamp;
     } catch (e) {
       console.log('Error parsing push data:', e);
       notificationData.body = event.data.text();
@@ -103,6 +108,8 @@ self.addEventListener('push', function(event) {
       badge: notificationData.badge,
       tag: notificationData.tag,
       requireInteraction: notificationData.requireInteraction,
+      renotify: notificationData.renotify,
+      timestamp: notificationData.timestamp,
       actions: notificationData.actions,
       data: {
         url: '/'

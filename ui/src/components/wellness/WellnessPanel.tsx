@@ -26,6 +26,7 @@ function formatDisplayDate(dateStr: string) {
 }
 
 const RANGE_OPTIONS = [
+  { label: '14D', days: 14 },
   { label: '30D', days: 30 },
   { label: '90D', days: 90 },
   { label: '6M', days: 180 },
@@ -40,7 +41,7 @@ export default function WellnessPanel({ onWellnessSaved, initialDate, initialEnt
   const [formDate, setFormDate] = useState<string>(initialDate ?? todayStr());
   const [savedFromCalendar, setSavedFromCalendar] = useState(false);
   const [activeSection, setActiveSection] = useState<'mood' | 'sleep' | 'insights'>('mood');
-  const [rangeDays, setRangeDays] = useState<number>(30);
+  const [rangeDays, setRangeDays] = useState<number>(14);
 
   const reload = useCallback(async () => {
     setLoading(true);

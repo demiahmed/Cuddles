@@ -138,6 +138,18 @@ export default function DayCell({
   const hasLoggedFlow = !!flow && flow !== 'none';
   const hasAnyLog = hasLoggedFlow || sexEntries.length > 0 || !!wellnessLog?.mood_score;
 
+  // A flat single-tone border reads as "slapped on" against a near-black cell —
+  // a thin diagonal highlight sweep (padding-box fill + border-box gradient)
+  // catches light like a bevel instead, and a touch more fill opacity keeps the
+  // tint from washing out on real (especially OLED) screens.
+  let cellStyle: { border: string; background: string } | undefined;
+  const shimmerBorder = (rgb: string, fill?: string) => ({
+    border: '1px solid transparent',
+    background:
+      `linear-gradient(${fill ?? 'var(--app-bg)'}, ${fill ?? 'var(--app-bg)'}) padding-box, ` +
+      `linear-gradient(125deg, rgba(255,255,255,0.5) 0%, rgba(${rgb},0.4) 32%, rgba(255,255,255,0.16) 58%, rgba(${rgb},0.55) 100%) border-box`,
+  });
+
   if (today) {
     classNames.push('border-app-border');
   } else if (isPredictedPeriodDay) {
@@ -145,9 +157,11 @@ export default function DayCell({
   } else if (isPredictedOvulationDay) {
     classNames.push('border-2', 'border-ovulation');
   } else if (hasLoggedFlow) {
-    classNames.push('bg-period/[0.18]', 'border-period/40');
+    classNames.push('border-transparent');
+    cellStyle = shimmerBorder('201,63,40', 'rgba(201,63,40,0.22)');
   } else if (hasAnyLog) {
-    classNames.push('bg-app-surface', 'border-app-border');
+    classNames.push('border-transparent');
+    cellStyle = shimmerBorder('255,255,255', 'var(--app-surface)');
   } else if (isCurrentMonth) {
     classNames.push('border-app-border', 'hover:bg-app-surface', 'hover:border-ink-faint');
   } else {
@@ -159,6 +173,7 @@ export default function DayCell({
   return (
     <div
       className={classNames.join(' ')}
+      style={cellStyle}
       onClick={() => onClick(date)}
       title={tooltip}
     >
