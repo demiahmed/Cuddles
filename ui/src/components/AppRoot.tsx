@@ -18,7 +18,7 @@ import TabNavigation from '@/components/shared/TabNavigation';
 import { Entry, PeriodStats, SexStats } from '@/types';
 import { WellnessEntry } from '@/types/wellness';
 import { fetchData, loadData as fetchEntries } from '@/utils/api';
-import { fetchWellnessMonth, deleteWellnessEntry } from '@/utils/wellness';
+import { fetchWellnessMonth } from '@/utils/wellness';
 import { formatDate } from '@/utils/date';
 
 type ActivePanel = 'calendar' | 'period' | 'intimacy' | 'wellness';
@@ -44,7 +44,6 @@ export default function AppRoot() {
   const [periodStats, setPeriodStats] = useState<PeriodStats | null>(null);
   const [sexStats, setSexStats] = useState<SexStats | null>(null);
   const [wellnessLogs, setWellnessLogs] = useState<WellnessEntry[]>([]);
-  const [wellnessCalendarDate, setWellnessCalendarDate] = useState<string | null>(null);
 
   const loadData = useCallback(async (year: number, month: number) => {
     try {
@@ -131,7 +130,6 @@ export default function AppRoot() {
 
   const handleTabChange = useCallback((panel: ActivePanel) => {
     setActivePanel(panel);
-    setWellnessCalendarDate(null);
 
     // Update URL for better UX and PWA shortcuts
     const url = new URL(window.location.href);
@@ -145,28 +143,11 @@ export default function AppRoot() {
     window.history.pushState({}, '', url.toString());
   }, []);
 
-  const handleOpenWellnessFromCalendar = useCallback(() => {
-    if (!selectedDate) return;
-    const dateStr = formatDate(selectedDate);
-    setIsModalOpen(false);
-    setSelectedDate(null);
-    setWellnessCalendarDate(dateStr);
-    setActivePanel('wellness');
-    const url = new URL(window.location.href);
-    url.searchParams.set('tab', 'wellness');
-    window.history.pushState({}, '', url.toString());
-  }, [selectedDate]);
-
-  const handleDeleteWellnessFromCalendar = useCallback(async () => {
-    if (!selectedDate) return;
-    const dateStr = formatDate(selectedDate);
-    await deleteWellnessEntry(dateStr);
-    setIsModalOpen(false);
-    setSelectedDate(null);
+  const handleWellnessSaved = useCallback(() => {
     const year = currentDisplayDate.getFullYear();
     const month = currentDisplayDate.getMonth();
-    await loadData(year, month);
-  }, [selectedDate, currentDisplayDate, loadData]);
+    loadData(year, month);
+  }, [currentDisplayDate, loadData]);
 
   return (
     <div className="min-h-screen bg-app-bg text-ink">
@@ -204,20 +185,7 @@ export default function AppRoot() {
           {activePanel === 'period' && <PeriodPanel stats={periodStats} />}
           {activePanel === 'intimacy' && <IntimacyPanel stats={sexStats} />}
           {activePanel === 'wellness' && (
-            <WellnessPanel
-              key={wellnessCalendarDate ?? 'today'}
-              initialDate={wellnessCalendarDate}
-              initialEntry={wellnessCalendarDate ? (wellnessLogs.find(w => w.date === wellnessCalendarDate) ?? null) : null}
-              onWellnessSaved={() => {
-                const year = currentDisplayDate.getFullYear();
-                const month = currentDisplayDate.getMonth();
-                loadData(year, month);
-              }}
-              onBack={() => {
-                setWellnessCalendarDate(null);
-                handleTabChange('calendar');
-              }}
-            />
+            <WellnessPanel onWellnessSaved={handleWellnessSaved} />
           )}
         </main>
       </div>
@@ -230,9 +198,8 @@ export default function AppRoot() {
           entries={entries}
           onClose={handleModalClose}
           onSave={handleEntrySaved}
-          onOpenWellness={handleOpenWellnessFromCalendar}
-          wellnessLog={wellnessLogs.find(w => w.date === formatDate(selectedDate)) ?? null}
-          onDeleteWellness={handleDeleteWellnessFromCalendar}
+          wellnessEntry={wellnessLogs.find(w => w.date === formatDate(selectedDate)) ?? null}
+          onWellnessSaved={handleWellnessSaved}
         />
       )}
     </div>
