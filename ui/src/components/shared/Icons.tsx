@@ -31,10 +31,10 @@ export const GenericHeart = ({ className = '' }: IconProps) => (
 export const getHeartIcon = (protection: ProtectionType | undefined, className: string = "w-3.5 h-3.5") => {
   switch (protection) {
     case 'protected':
-      return <ProtectedHeart className={`${className} text-gray-600`} />;
+      return <ProtectedHeart className={`${className} text-intimacy opacity-90`} />;
     case 'unprotected':
-      return <UnprotectedHeart className={`${className} text-red-500`} />;
+      return <UnprotectedHeart className={`${className} text-intimacy`} />;
     default:
-      return <GenericHeart className={`${className} text-gray-400`} />;
+      return <GenericHeart className={`${className} text-intimacy opacity-70`} />;
   }
 };

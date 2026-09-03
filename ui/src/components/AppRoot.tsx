@@ -169,34 +169,37 @@ export default function AppRoot() {
   }, [selectedDate, currentDisplayDate, loadData]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 w-full max-w-4xl">
-        <ServiceWorkerRegistration />
-        <header className="mb-6 text-center relative">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-800 tracking-tight">
-            Cuddles 🤗
-          </h1>
-          <p className="mt-2 text-gray-500">Your personal wellness calendar.</p>
+    <div className="min-h-screen bg-app-bg text-ink">
+      <ServiceWorkerRegistration />
+
+      <div className="mx-auto w-full max-w-2xl px-5 pt-5 pb-32">
+        <header className="flex items-center justify-between mb-1">
+          <div className="flex items-baseline gap-1">
+            <span className="font-display text-xl font-bold tracking-tight">Cuddles</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block translate-y-[-6px]" />
+          </div>
+          <button className="relative w-9 h-9 flex items-center justify-center" aria-label="Notifications">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--app-text-dim)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </button>
         </header>
-
-        <TabNavigation
-          activePanel={activePanel}
-          onTabChange={handleTabChange}
-        />
-
-        <SpecialMessage periodStats={periodStats} />
-        <CurrentMonth sexStats={sexStats} />
 
         <main>
           {activePanel === 'calendar' && (
-            <Calendar
-              currentDisplayDate={currentDisplayDate}
-              onMonthChange={setCurrentDisplayDate}
-              entries={entries}
-              onDateSelect={handleDateSelect}
-              periodStats={periodStats}
-              wellnessLogs={wellnessLogs}
-            />
+            <>
+              <SpecialMessage periodStats={periodStats} />
+              <CurrentMonth sexStats={sexStats} />
+              <Calendar
+                currentDisplayDate={currentDisplayDate}
+                onMonthChange={setCurrentDisplayDate}
+                entries={entries}
+                onDateSelect={handleDateSelect}
+                periodStats={periodStats}
+                wellnessLogs={wellnessLogs}
+              />
+            </>
           )}
           {activePanel === 'period' && <PeriodPanel stats={periodStats} />}
           {activePanel === 'intimacy' && <IntimacyPanel stats={sexStats} />}
@@ -218,6 +221,8 @@ export default function AppRoot() {
           )}
         </main>
       </div>
+
+      <TabNavigation activePanel={activePanel} onTabChange={handleTabChange} />
 
       {isModalOpen && selectedDate && (
         <EntryModal

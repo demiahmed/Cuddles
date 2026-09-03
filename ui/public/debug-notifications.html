@@ -843,34 +843,23 @@
 
         async function getServerStatus() {
             log('🔍 Checking server status...');
-            
+
             try {
-                // Use the proxy endpoint to check health
                 const response = await fetch('/api/health');
                 if (response.ok) {
                     log('✅ Server is healthy and responding', 'success');
-                    
-                    // Also check if we can reach the notification endpoint
-                    const testResponse = await fetch('/api/test-push?type=random');
-                    const testResult = await testResponse.json();
-                    
-                    if (testResult.available_types) {
-                        log(`✅ Notification system online with ${testResult.available_types.length} message types`, 'success');
-                        
-                        const statsDisplay = document.getElementById('statsDisplay');
-                        statsDisplay.innerHTML = `
-                            <strong>🟢 Server Status: ONLINE</strong><br>
-                            Notification Types Available: <span style="color: #28a745">${testResult.available_types.length}</span><br>
-                            Types: ${testResult.available_types.join(', ')}<br>
-                            <small style="color: #6c757d">Last checked: ${new Date().toLocaleTimeString()}</small>
-                        `;
-                    }
+                    document.getElementById('statsDisplay').innerHTML = `
+                        <strong>🟢 Server Status: ONLINE</strong><br>
+                        <small style="color: #6c757d">Last checked: ${new Date().toLocaleTimeString()}</small>
+                    `;
                 } else {
                     log('❌ Server health check failed', 'error');
+                    document.getElementById('statsDisplay').innerHTML =
+                        `<span style="color: #ffc107">🟡 Server Status: DEGRADED</span>`;
                 }
             } catch (error) {
                 log(`❌ Server unreachable: ${error.message}`, 'error');
-                document.getElementById('statsDisplay').innerHTML = 
+                document.getElementById('statsDisplay').innerHTML =
                     `<span style="color: #dc3545">🔴 Server Status: OFFLINE<br>Error: ${error.message}</span>`;
             }
         }

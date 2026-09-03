@@ -41,19 +41,19 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
     ];
 
     const colors = [
-      'rgba(251, 191, 36, 0.8)',  // morning - yellow
-      'rgba(34, 197, 94, 0.8)',   // afternoon - green
-      'rgba(239, 68, 68, 0.8)',   // evening - red
-      'rgba(147, 51, 234, 0.8)',  // night - purple
-      'rgba(156, 163, 175, 0.8)'  // missing - gray
+      'rgba(79, 184, 196, 0.75)',   // morning - ovulation cyan
+      'rgba(63, 184, 122, 0.75)',   // afternoon - wellness green
+      'rgba(221, 74, 46, 0.75)',    // evening - accent coral
+      'rgba(195, 79, 201, 0.75)',   // night - intimacy magenta
+      'rgba(138, 131, 160, 0.5)'    // missing - neutral
     ];
 
     const borderColors = [
-      '#f59e0b',  // morning
-      '#22c55e',  // afternoon
-      '#ef4444',  // evening
-      '#9333ea',  // night
-      '#9ca3af'   // missing
+      '#4fb8c4',  // morning
+      '#3fb87a',  // afternoon
+      '#dd4a2e',  // evening
+      '#c34fc9',  // night
+      '#8a83a0'   // missing
     ];
 
     const config: ChartConfiguration = {
@@ -81,7 +81,7 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
               padding: 15,
               usePointStyle: true,
               font: { size: 11 },
-              color: '#000000' // Pure black for maximum contrast
+              color: '#b3abc4'
             }
           },
           tooltip: {
@@ -93,10 +93,10 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
                 return `${value} entries (${percentage}%)`;
               }
             },
-            backgroundColor: 'rgba(0, 0, 0, 0.9)',
-            titleColor: 'white',
-            bodyColor: 'white',
-            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(18, 19, 22, 0.95)',
+            titleColor: '#fff',
+            bodyColor: '#fff',
+            borderColor: '#c34fc9',
             borderWidth: 1,
             cornerRadius: 8,
             displayColors: true,
@@ -109,15 +109,17 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
             beginAtZero: true,
             ticks: {
               precision: 0,
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
               display: true,
-              color: 'rgba(0, 0, 0, 0.1)'
+              color: 'rgba(255, 255, 255, 0.07)'
             }
           },
           x: {
             ticks: {
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
@@ -140,46 +142,45 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
   const total = Object.values(distribution).reduce((sum, val) => sum + val, 0);
 
   return (
-    <div className="bg-gray-50 p-4 rounded-lg shadow-inner">
+    <div className="bg-app-surface border border-app-border p-4 rounded-[18px]">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
-        <h4 className="text-lg font-semibold text-gray-600">
+        <h4 className="font-display text-base font-semibold text-ink">
           Time of Day Distribution
         </h4>
 
         <div className="flex gap-2">
           <button
             onClick={() => setChartType('bar')}
-            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 border ${
               chartType === 'bar'
-                ? 'bg-purple-600 text-white shadow-md'
-                : 'bg-white text-purple-600 border border-purple-200 hover:bg-purple-50'
+                ? 'bg-intimacy text-white border-transparent'
+                : 'bg-app-surface2 text-ink-dim border-app-border hover:bg-app-border'
             }`}
           >
-            📊
+            Bars
           </button>
           <button
             onClick={() => setChartType('pie')}
-            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 border ${
               chartType === 'pie'
-                ? 'bg-purple-600 text-white shadow-md'
-                : 'bg-white text-purple-600 border border-purple-200 hover:bg-purple-50'
+                ? 'bg-intimacy text-white border-transparent'
+                : 'bg-app-surface2 text-ink-dim border-app-border hover:bg-app-border'
             }`}
           >
-            🥧
+            Pie
           </button>
         </div>
       </div>
 
       <div className="mb-3">
-        <p className="text-xs text-gray-500 text-center">
+        <p className="text-xs text-ink-faint text-center">
           Total entries: {total}
         </p>
       </div>
 
       {total === 0 ? (
-        <div className="h-64 flex items-center justify-center text-gray-500">
+        <div className="h-64 flex items-center justify-center text-ink-faint">
           <div className="text-center">
-            <p className="text-lg mb-2">🕐</p>
             <p>No time data available</p>
             <p className="text-sm">Add entries with time information to see distribution</p>
           </div>
@@ -201,23 +202,23 @@ export default function TimeDistributionChart({ distribution }: TimeDistribution
       {chartType === 'pie' && isMobile && total > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+            <div className="w-3 h-3 rounded-full bg-ovulation"></div>
             <span>Morning: {distribution.morning}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-green-400"></div>
+            <div className="w-3 h-3 rounded-full bg-wellness"></div>
             <span>Afternoon: {distribution.afternoon}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-400"></div>
+            <div className="w-3 h-3 rounded-full bg-accent"></div>
             <span>Evening: {distribution.evening}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-purple-400"></div>
+            <div className="w-3 h-3 rounded-full bg-intimacy"></div>
             <span>Night: {distribution.night}</span>
           </div>
           <div className="flex items-center gap-2 col-span-2">
-            <div className="w-3 h-3 rounded-full bg-gray-400"></div>
+            <div className="w-3 h-3 rounded-full bg-ink-faint"></div>
             <span>Missing: {distribution.missing}</span>
           </div>
         </div>

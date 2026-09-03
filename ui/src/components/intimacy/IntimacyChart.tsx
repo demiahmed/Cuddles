@@ -107,14 +107,14 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
           {
             label: 'Sex Entries',
             data: dataPoints,
-            borderColor: '#8b5cf6',
-            backgroundColor: 'rgba(139, 92, 246, 0.1)',
+            borderColor: '#c34fc9',
+            backgroundColor: 'rgba(195, 79, 201, 0.14)',
             fill: true,
             tension: 0.2,
             pointRadius: isMobile ? 6 : 4,
             pointHoverRadius: isMobile ? 8 : 6,
-            pointBackgroundColor: '#8b5cf6',
-            pointBorderColor: '#ffffff',
+            pointBackgroundColor: '#c34fc9',
+            pointBorderColor: '#1c1e22',
             pointBorderWidth: 2,
             showLine: true,
             borderWidth: isMobile ? 3 : 2,
@@ -142,15 +142,17 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
             title: {
               display: !isMobile,
               text: 'Month',
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 12 }
             },
             ticks: {
               maxTicksLimit: isMobile ? 4 : 8,
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
               display: true,
-              color: 'rgba(0, 0, 0, 0.1)'
+              color: 'rgba(255, 255, 255, 0.07)'
             }
           },
           y: {
@@ -162,15 +164,17 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
             title: {
               display: !isMobile,
               text: 'Entries',
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 12 }
             },
             ticks: {
               stepSize: 1,
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
               display: true,
-              color: 'rgba(0, 0, 0, 0.1)'
+              color: 'rgba(255, 255, 255, 0.07)'
             }
           },
         },
@@ -208,6 +212,7 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
             labels: {
               usePointStyle: true,
               padding: 15,
+              color: '#b3abc4',
               font: { size: 11 }
             }
           },
@@ -225,10 +230,10 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
             },
             mode: 'index',
             intersect: false,
-            backgroundColor: 'rgba(0, 0, 0, 0.9)',
-            titleColor: 'white',
-            bodyColor: 'white',
-            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(18, 19, 22, 0.95)',
+            titleColor: '#fff',
+            bodyColor: '#fff',
+            borderColor: '#c34fc9',
             borderWidth: 1,
             cornerRadius: 8,
             displayColors: false,
@@ -258,9 +263,9 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
   };
 
   return (
-    <div className="bg-gray-50 p-4 rounded-lg shadow-inner">
+    <div className="bg-app-surface border border-app-border p-4 rounded-[18px]">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
-        <h4 className="text-lg font-semibold text-gray-600">
+        <h4 className="font-display text-base font-semibold text-ink">
           Monthly Intimacy Activity
         </h4>
 
@@ -268,7 +273,7 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
           <select
             value={selectedRange}
             onChange={(e) => setSelectedRange(e.target.value)}
-            className="px-4 py-2.5 text-sm font-medium text-gray-800 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-400 bg-gradient-to-r from-white to-purple-50 hover:from-purple-50 hover:to-purple-100 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+            className="px-4 py-2.5 text-sm font-medium text-ink border border-app-border rounded-lg focus:ring-2 focus:ring-intimacy focus:border-intimacy bg-app-surface2 transition-all duration-200 cursor-pointer"
           >
             {ranges.map(range => (
               <option key={range.value} value={range.value}>
@@ -279,7 +284,7 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
 
           <button
             onClick={resetZoom}
-            className="px-4 py-2.5 text-sm font-medium bg-gradient-to-r from-purple-100 to-purple-200 text-purple-800 rounded-lg hover:from-purple-200 hover:to-purple-300 transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md border border-purple-200"
+            className="px-4 py-2.5 text-sm font-medium bg-app-surface2 text-ink-dim rounded-lg hover:bg-app-border transition-all duration-200 whitespace-nowrap border border-app-border"
           >
             Reset Zoom
           </button>
@@ -288,22 +293,21 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
 
       {/* Mobile instructions */}
       <div className="block sm:hidden mb-3">
-        <p className="text-xs text-gray-500 text-center">
-          📱 Pinch to zoom • Swipe to pan • Use filter above for specific periods
+        <p className="text-xs text-ink-faint text-center">
+          Pinch to zoom &middot; Swipe to pan &middot; Use filter above for specific periods
         </p>
       </div>
 
       {/* Desktop instructions */}
       <div className="hidden sm:block mb-3">
-        <p className="text-xs text-gray-500 text-center">
-          🖱️ Ctrl+Scroll to zoom • Ctrl+Drag to pan • Use filter above for specific periods
+        <p className="text-xs text-ink-faint text-center">
+          Ctrl+Scroll to zoom &middot; Ctrl+Drag to pan &middot; Use filter above for specific periods
         </p>
       </div>
 
       {filteredData.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-gray-500">
+        <div className="h-64 flex items-center justify-center text-ink-faint">
           <div className="text-center">
-            <p className="text-lg mb-2">📊</p>
             <p>No intimacy data for selected period</p>
             <p className="text-sm">Try selecting "All Time" or a different range</p>
           </div>
@@ -323,12 +327,12 @@ export default function IntimacyChart({ monthlyData }: IntimacyChartProps) {
 
       {/* Data summary */}
       <div className="mt-3 text-center">
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-ink-faint">
           Showing {filteredData.length} month{filteredData.length !== 1 ? 's' : ''}
           {selectedRange !== 'all' && (
             <span> • <button
               onClick={() => setSelectedRange('all')}
-              className="text-purple-600 hover:text-purple-800 underline"
+              className="text-intimacy hover:opacity-80 underline"
             >
               View all {monthlyData?.length || 0} months
             </button></span>

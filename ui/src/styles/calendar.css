@@ -66,32 +66,9 @@
   }
 }
 
-.day-cell.today {
-  border-color: #db2777; /* pink-600 */
-  background-color: #fdf2f8; /* pink-50 */
-}
-
-.day-cell.predicted-period {
-  background-color: #fecaca !important; /* red-200 */
-  border-width: 4px !important;
-  border-color: #ef4444 !important; /* red-500 */
-}
-
-.day-cell.predicted-ovulation {
-  background-color: #fde68a !important; /* yellow-200 */
-  border-width: 4px !important;
-  border-color: #eab308 !important; /* yellow-500 */
-}
-
 .day-cell .icon-container {
   display: flex;
-  gap: 0.125rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  min-height: 1.25rem;
-}
-
-.day-cell svg {
-  width: 0.875rem;
-  height: 0.875rem;
+  gap: 0.1875rem;
+  flex-wrap: nowrap;
+  min-height: 0.75rem;
 }

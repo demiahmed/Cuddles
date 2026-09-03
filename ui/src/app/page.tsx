@@ -7,8 +7,8 @@ import dynamic from 'next/dynamic';
 const AppRoot = dynamic(() => import('@/components/AppRoot'), {
   ssr: false,
   loading: () => (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl text-gray-600">Loading...</div>
+    <div className="flex items-center justify-center min-h-screen bg-app-bg">
+      <div className="text-xl text-ink-dim">Loading...</div>
     </div>
   )
 });

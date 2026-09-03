@@ -35,12 +35,7 @@ const nextConfig = pwaConfig({
     return config
   },
   async rewrites() {
-    const rewrites = [
-      {
-        source: '/static/:path*',
-        destination: '/:path*'
-      }
-    ]
+    const rewrites = []
     if (process.env.NEXT_PRIVATE_API_URL) {
       rewrites.unshift({
         source: '/api/:path*',

@@ -78,13 +78,14 @@ export default function Calendar({
         onPrevMonth={handlePrevMonth}
         onNextMonth={handleNextMonth}
       />
-      <div className="calendar-grid text-sm font-medium text-gray-500 mb-2">
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
-          <div key={day} className="text-center text-xs">{day}</div>
-        ))}
-      </div>
-      <div className="calendar-grid">
-        {calendarDays.map((date, index) => {
+      <div className="border-t border-app-border pt-3">
+        <div className="calendar-grid text-ink-faint mb-2">
+          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
+            <div key={i} className="text-center text-[10.5px] font-bold tracking-wide">{day}</div>
+          ))}
+        </div>
+        <div className="calendar-grid">
+          {calendarDays.map((date, index) => {
           const year = date.getFullYear();
           const month = String(date.getMonth() + 1).padStart(2, '0');
           const day = String(date.getDate()).padStart(2, '0');
@@ -104,6 +105,7 @@ export default function Calendar({
             />
           );
         })}
+        </div>
       </div>
     </div>
   );

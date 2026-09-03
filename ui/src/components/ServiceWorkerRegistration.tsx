@@ -99,25 +99,25 @@ export default function ServiceWorkerRegistration() {
     <>
       {/* PWA Install Banner - Android/Desktop */}
       {showInstallPrompt && !isStandalone && (
-        <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-3 rounded-lg mb-4 shadow-lg">
+        <div className="bg-app-surface border border-app-border text-ink p-3 rounded-lg mb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <span className="text-2xl">📱</span>
               <div>
-                <p className="text-sm font-medium">Install Cuddles App</p>
-                <p className="text-xs text-pink-100">Get the full experience with offline access</p>
+                <p className="text-sm font-medium text-ink">Install Cuddles App</p>
+                <p className="text-xs text-ink-faint">Get the full experience with offline access</p>
               </div>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={handleInstallClick}
-                className="bg-white text-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+                className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
               >
                 Install
               </button>
               <button
                 onClick={() => setShowInstallPrompt(false)}
-                className="text-pink-200 hover:text-white px-2 py-2 text-sm transition-colors"
+                className="text-ink-faint hover:text-ink px-2 py-2 text-sm transition-colors"
               >
                 ✕
               </button>
@@ -128,25 +128,25 @@ export default function ServiceWorkerRegistration() {
 
       {/* Notification Permission Banner - All Browsers */}
       {notificationPermission === 'default' && (
-        <div className="bg-gradient-to-r from-blue-500 to-teal-600 text-white p-3 rounded-lg mb-4 shadow-lg">
+        <div className="bg-app-surface border border-app-border text-ink p-3 rounded-lg mb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <span className="text-2xl">🔔</span>
               <div>
-                <p className="text-sm font-medium">Enable Notifications</p>
-                <p className="text-xs text-blue-100">Get reminders for your period and important dates</p>
+                <p className="text-sm font-medium text-ink">Enable Notifications</p>
+                <p className="text-xs text-ink-faint">Get reminders for your period and important dates</p>
               </div>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={handleNotificationRequest}
-                className="bg-white text-teal-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+                className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
               >
                 Enable
               </button>
               <button
                 onClick={() => setNotificationPermission('denied' as NotificationPermission)}
-                className="text-blue-200 hover:text-white px-2 py-2 text-sm transition-colors"
+                className="text-ink-faint hover:text-ink px-2 py-2 text-sm transition-colors"
               >
                 ✕
               </button>
@@ -157,18 +157,18 @@ export default function ServiceWorkerRegistration() {
 
       {/* iOS PWA Install Prompt */}
       {isIOSSafari && !isStandalone && (
-        <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-3 rounded-lg mb-4 shadow-lg">
+        <div className="bg-app-surface border border-app-border text-ink p-3 rounded-lg mb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <span className="text-2xl">�</span>
+              <span className="text-2xl">📱</span>
               <div>
-                <p className="text-sm font-medium">Install Cuddles App</p>
-                <p className="text-xs text-blue-100">Get the full PWA experience with notifications and offline access</p>
+                <p className="text-sm font-medium text-ink">Install Cuddles App</p>
+                <p className="text-xs text-ink-faint">Get the full PWA experience with notifications and offline access</p>
               </div>
             </div>
             <button
               onClick={() => setShowIOSGuidance(true)}
-              className="bg-white text-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+              className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
             >
               Install App
             </button>
@@ -178,32 +178,32 @@ export default function ServiceWorkerRegistration() {
 
       {/* iOS Install Instructions Modal */}
       {shouldShowIOSGuidance && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl p-6 max-w-sm shadow-2xl">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-app-elevated border border-app-border rounded-2xl p-6 max-w-sm shadow-2xl">
             <div className="text-center mb-4">
               <span className="text-4xl mb-2 block">📱</span>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">Install Cuddles</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-display text-xl font-bold text-ink mb-2">Install Cuddles</h3>
+              <p className="text-sm text-ink-dim">
                 Add Cuddles to your home screen for the best experience
               </p>
             </div>
-            
+
             <div className="space-y-3 mb-6">
-              <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3 p-3 bg-app-surface rounded-lg">
                 <span className="text-2xl">📤</span>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-ink">
                   Tap the <strong>Share</strong> button at the bottom
                 </p>
               </div>
-              <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3 p-3 bg-app-surface rounded-lg">
                 <span className="text-2xl">➕</span>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-ink">
                   Select <strong>"Add to Home Screen"</strong>
                 </p>
               </div>
-              <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3 p-3 bg-app-surface rounded-lg">
                 <span className="text-2xl">✅</span>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-ink">
                   Tap <strong>"Add"</strong> to confirm
                 </p>
               </div>
@@ -211,7 +211,7 @@ export default function ServiceWorkerRegistration() {
 
             <button
               onClick={handleIOSGuidanceClose}
-              className="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-pink-600 hover:to-purple-700 transition-colors"
+              className="w-full bg-accent text-white py-3 rounded-lg font-medium hover:opacity-90 transition-colors"
             >
               Got it!
             </button>

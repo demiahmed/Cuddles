@@ -103,14 +103,14 @@ export default function CycleChart({ stats }: CycleChartProps) {
           {
             label: 'Cycle Length (days)',
             data: dataPoints,
-            borderColor: '#ec4899',
-            backgroundColor: 'rgba(236, 72, 153, 0.1)',
+            borderColor: '#c93f28',
+            backgroundColor: 'rgba(201, 63, 40, 0.14)',
             fill: true,
             tension: 0.2,
             pointRadius: isMobile ? 6 : 4,
             pointHoverRadius: isMobile ? 8 : 6,
-            pointBackgroundColor: '#ec4899',
-            pointBorderColor: '#ffffff',
+            pointBackgroundColor: '#c93f28',
+            pointBorderColor: '#1c1e22',
             pointBorderWidth: 2,
             showLine: true,
             borderWidth: isMobile ? 3 : 2,
@@ -137,18 +137,20 @@ export default function CycleChart({ stats }: CycleChartProps) {
                 day: 'MMM dd'
               } 
             },
-            title: { 
-              display: !isMobile, 
+            title: {
+              display: !isMobile,
               text: 'Period Start Date',
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 12 }
             },
             ticks: {
               maxTicksLimit: isMobile ? 4 : 8,
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
               display: true,
-              color: 'rgba(0, 0, 0, 0.1)'
+              color: 'rgba(255, 255, 255, 0.07)'
             }
           },
           y: {
@@ -159,18 +161,20 @@ export default function CycleChart({ stats }: CycleChartProps) {
             max: dataPoints.length > 0
               ? Math.max(35, Math.max(...dataPoints.map((p) => p.y)) + 5)
               : 40,
-            title: { 
-              display: !isMobile, 
+            title: {
+              display: !isMobile,
               text: 'Days',
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 12 }
             },
-            ticks: { 
+            ticks: {
               stepSize: 2,
+              color: '#8a83a0',
               font: { size: isMobile ? 10 : 11 }
             },
             grid: {
               display: true,
-              color: 'rgba(0, 0, 0, 0.1)'
+              color: 'rgba(255, 255, 255, 0.07)'
             }
           },
         },
@@ -203,33 +207,34 @@ export default function CycleChart({ stats }: CycleChartProps) {
               mode: 'x'
             },
           },
-          legend: { 
+          legend: {
             display: !isMobile,
             labels: {
               usePointStyle: true,
               padding: 15,
+              color: '#b3abc4',
               font: { size: 11 }
             }
           },
           tooltip: {
             enabled: true,
-            callbacks: { 
+            callbacks: {
               title: (context: any) => {
                 const date = new Date(context[0].parsed.x);
-                return date.toLocaleDateString('en-GB', { 
-                  day: 'numeric', 
-                  month: 'short', 
-                  year: 'numeric' 
+                return date.toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric'
                 });
               },
-              label: (context: any) => `Cycle: ${context.parsed.y} days` 
+              label: (context: any) => `Cycle: ${context.parsed.y} days`
             },
             mode: 'index',
             intersect: false,
-            backgroundColor: 'rgba(0, 0, 0, 0.9)',
-            titleColor: 'white',
-            bodyColor: 'white',
-            borderColor: '#ec4899',
+            backgroundColor: 'rgba(18, 19, 22, 0.95)',
+            titleColor: '#fff',
+            bodyColor: '#fff',
+            borderColor: '#c93f28',
             borderWidth: 1,
             cornerRadius: 8,
             displayColors: false,
@@ -259,17 +264,17 @@ export default function CycleChart({ stats }: CycleChartProps) {
   };
 
   return (
-    <div className="bg-gray-50 p-4 rounded-lg shadow-inner">
+    <div className="bg-app-surface border border-app-border p-4 rounded-[18px]">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
-        <h4 className="text-lg font-semibold text-gray-600">
+        <h4 className="font-display text-base font-semibold text-ink">
           Cycle Length History
         </h4>
-        
+
         <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           <select
             value={selectedRange}
             onChange={(e) => setSelectedRange(e.target.value)}
-            className="px-4 py-2.5 text-sm font-medium text-gray-800 border-2 border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-400 bg-gradient-to-r from-white to-pink-50 hover:from-pink-50 hover:to-pink-100 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+            className="px-4 py-2.5 text-sm font-medium text-ink border border-app-border rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-app-surface2 transition-all duration-200 cursor-pointer"
           >
             {ranges.map(range => (
               <option key={range.value} value={range.value}>
@@ -277,10 +282,10 @@ export default function CycleChart({ stats }: CycleChartProps) {
               </option>
             ))}
           </select>
-          
+
           <button
             onClick={resetZoom}
-            className="px-4 py-2.5 text-sm font-medium bg-gradient-to-r from-pink-100 to-pink-200 text-pink-800 rounded-lg hover:from-pink-200 hover:to-pink-300 transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md border border-pink-200"
+            className="px-4 py-2.5 text-sm font-medium bg-app-surface2 text-ink-dim rounded-lg hover:bg-app-border transition-all duration-200 whitespace-nowrap border border-app-border"
           >
             Reset Zoom
           </button>
@@ -289,22 +294,21 @@ export default function CycleChart({ stats }: CycleChartProps) {
 
       {/* Mobile instructions */}
       <div className="block sm:hidden mb-3">
-        <p className="text-xs text-gray-500 text-center">
-          📱 Pinch to zoom • Swipe to pan • Use filter above for specific periods
+        <p className="text-xs text-ink-faint text-center">
+          Pinch to zoom &middot; Swipe to pan &middot; Use filter above for specific periods
         </p>
       </div>
 
       {/* Desktop instructions */}
       <div className="hidden sm:block mb-3">
-        <p className="text-xs text-gray-500 text-center">
-          🖱️ Ctrl+Scroll to zoom • Ctrl+Drag to pan • Use filter above for specific periods
+        <p className="text-xs text-ink-faint text-center">
+          Ctrl+Scroll to zoom &middot; Ctrl+Drag to pan &middot; Use filter above for specific periods
         </p>
       </div>
 
       {filteredData.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-gray-500">
+        <div className="h-64 flex items-center justify-center text-ink-faint">
           <div className="text-center">
-            <p className="text-lg mb-2">📅</p>
             <p>No cycle data for selected period</p>
             <p className="text-sm">Try selecting "All Time" or a different range</p>
           </div>
@@ -324,12 +328,12 @@ export default function CycleChart({ stats }: CycleChartProps) {
 
       {/* Data summary */}
       <div className="mt-3 text-center">
-        <p className="text-xs text-gray-500">
-          Showing {filteredData.length} cycle{filteredData.length !== 1 ? 's' : ''} 
+        <p className="text-xs text-ink-faint">
+          Showing {filteredData.length} cycle{filteredData.length !== 1 ? 's' : ''}
           {selectedRange !== 'all' && (
-            <span> • <button 
-              onClick={() => setSelectedRange('all')} 
-              className="text-pink-600 hover:text-pink-800 underline"
+            <span> • <button
+              onClick={() => setSelectedRange('all')}
+              className="text-accent hover:opacity-80 underline"
             >
               View all {stats?.cycle_lengths?.length || 0} cycles
             </button></span>

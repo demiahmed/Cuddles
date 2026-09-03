@@ -12,11 +12,11 @@ interface FlowConfig {
 }
 
 const FLOW_OPTIONS: FlowConfig[] = [
-  { value: 'none',     label: 'None',     fill: '#d1d5db', outlined: true  },
-  { value: 'spotting', label: 'Spotting', fill: '#fbb6ce', outlined: false },
-  { value: 'light',    label: 'Light',    fill: '#f472b6', outlined: false },
-  { value: 'medium',   label: 'Medium',   fill: '#ec4899', outlined: false },
-  { value: 'heavy',    label: 'Heavy',    fill: '#9f1239', outlined: false },
+  { value: 'none',     label: 'None',     fill: '#8a83a0', outlined: true  },
+  { value: 'spotting', label: 'Spotting', fill: '#e8b3a8', outlined: false },
+  { value: 'light',    label: 'Light',    fill: '#dc7a63', outlined: false },
+  { value: 'medium',   label: 'Medium',   fill: '#c93f28', outlined: false },
+  { value: 'heavy',    label: 'Heavy',    fill: '#8f2419', outlined: false },
 ];
 
 interface FlowOptionsProps {
@@ -32,10 +32,10 @@ export default function FlowOptions({ selectedFlow, onFlowSelect }: FlowOptionsP
           key={value}
           type="button"
           onClick={() => onFlowSelect(value)}
-          className={`flex flex-col items-center gap-1.5 flex-1 py-2.5 px-1 rounded-xl border-2 transition-all ${
+          className={`flex flex-col items-center gap-1.5 flex-1 py-2.5 px-1 rounded-xl border transition-all ${
             selectedFlow === value
-              ? 'border-pink-500 bg-pink-50 shadow-sm'
-              : 'border-gray-100 hover:border-pink-200 hover:bg-pink-50'
+              ? 'border-accent bg-accent/10'
+              : 'border-app-border hover:border-accent/40'
           }`}
         >
           <svg viewBox="0 0 24 24" width="22" height="26" fill="none">
@@ -49,7 +49,7 @@ export default function FlowOptions({ selectedFlow, onFlowSelect }: FlowOptionsP
             )}
           </svg>
           <span className={`text-[10px] font-semibold leading-none ${
-            selectedFlow === value ? 'text-pink-600' : 'text-gray-500'
+            selectedFlow === value ? 'text-accent' : 'text-ink-dim'
           }`}>
             {label}
           </span>

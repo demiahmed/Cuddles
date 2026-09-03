@@ -1,22 +1,24 @@
+const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY as string;
+
 export function registerServiceWorker() {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
-  
+
   console.log("🚀 Auto-registering service worker...");
-  
+
   navigator.serviceWorker.register("/sw.js", { scope: "/" })
     .then(async (registration) => {
       console.log("✅ Service Worker registered:", registration.scope);
       await navigator.serviceWorker.ready;
-      
+
       if ("Notification" in window && "PushManager" in window) {
         const permission = await Notification.requestPermission();
         console.log("📋 Permission:", permission);
-        
+
         if (permission === "granted") {
           try {
             const subscription = await registration.pushManager.subscribe({
               userVisibleOnly: true,
-              applicationServerKey: "BPslBjReqITCyxu9e7YchOxRdRv1rwN9xWWTpKd2KsYAOBIz97JtqaYHUQDUD9vOdZZpeybfhq0khvg5S9vyEp8"
+              applicationServerKey: VAPID_PUBLIC_KEY
             });
             
             await fetch("/api/save-subscription", {
@@ -99,9 +101,9 @@ export async function subscribeToPushNotifications(): Promise<void> {
     
     const subscription = await registration.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: "BPslBjReqITCyxu9e7YchOxRdRv1rwN9xWWTpKd2KsYAOBIz97JtqaYHUQDUD9vOdZZpeybfhq0khvg5S9vyEp8"
+      applicationServerKey: VAPID_PUBLIC_KEY
     });
-    
+
     const response = await fetch("/api/save-subscription", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

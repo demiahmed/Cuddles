@@ -200,22 +200,23 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
 
   return (
     <div
-      className="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+      className="modal-overlay fixed inset-0 bg-black/60 flex items-end sm:items-center justify-center sm:p-4 z-50"
     >
       <div
-        className="modal-content bg-white rounded-2xl shadow-xl w-full max-w-md transform scale-95 flex flex-col max-h-[90vh]"
+        className="modal-content bg-app-elevated rounded-t-[28px] sm:rounded-2xl shadow-2xl w-full sm:max-w-md flex flex-col max-h-[92dvh]"
       >
+        <div className="w-10 h-1 rounded-full bg-app-border mx-auto mt-3 sm:hidden" />
         {/* Header */}
-        <div className="flex justify-between items-center px-6 pt-5 pb-4 border-b border-gray-100">
+        <div className="flex justify-between items-center px-6 pt-4 sm:pt-5 pb-4 border-b border-app-border">
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Log entry</p>
-            <h2 className="text-lg font-bold text-gray-800">
+            <p className="text-xs font-semibold text-ink-faint uppercase tracking-wide">Log entry</p>
+            <h2 className="text-lg font-bold text-ink">
               {new Date(date).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' })}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors text-lg font-bold"
+            className="w-8 h-8 flex items-center justify-center rounded-full bg-app-surface2 text-ink-dim hover:bg-app-surface2 transition-colors text-lg font-bold"
           >
             ×
           </button>
@@ -227,7 +228,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
             {/* Menstruation */}
             <fieldset>
               <div className="flex justify-between items-center mb-3">
-                <legend className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                <legend className="text-xs font-semibold text-ink-faint uppercase tracking-wide">
                   Menstruation
                 </legend>
                 {entries.some(e => ['period_start', 'period_end'].includes(e.entry_type) && e.date.split('T')[0] === date.split('T')[0]) && (
@@ -272,14 +273,14 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
             </fieldset>
 
               {/* Intimacy */}
-            <fieldset className="border-t border-gray-100 pt-4">
-              <legend className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4 flex justify-between items-center w-full">
+            <fieldset className="border-t border-app-border pt-4">
+              <legend className="text-xs font-semibold text-ink-faint uppercase tracking-wide mb-4 flex justify-between items-center w-full">
                 <span>Intimacy</span>
                 {!editingEntry && entries.filter(e => e.date.split('T')[0] === date.split('T')[0] && e.entry_type === 'sex').length > 0 && !addSex && (
                   <button
                     type="button"
                     onClick={() => setAddSex(true)}
-                    className="text-sm font-normal text-pink-600 hover:text-pink-700 ml-4"
+                    className="text-sm font-normal text-accent hover:opacity-80 ml-4"
                   >
                     Add Another Entry
                   </button>
@@ -294,12 +295,12 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                   })().map((entry, index) => (
                       <div 
                         key={entry.id} 
-                        className="bg-gray-50 p-3 rounded-lg space-y-2" 
+                        className="bg-app-surface p-3 rounded-lg space-y-2" 
                         data-entry-id={entry.id} 
                         data-index={index}
                       >
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-medium text-gray-600">Entry #{index + 1}</span>
+                          <span className="text-sm font-medium text-ink-dim">Entry #{index + 1}</span>
                           <div className="space-x-2">
                             <button 
                               type="button" 
@@ -362,7 +363,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                         {editingEntry?.id === entry.id ? (
                           <div className="space-y-4 pt-2">
                             <div>
-                              <label className="block text-sm font-medium text-gray-600 mb-2">Protection</label>
+                              <label className="block text-sm font-medium text-ink-dim mb-2">Protection</label>
                               <div className="flex items-center space-x-6">
                                 <label className="inline-flex items-center">
                                   <input
@@ -371,9 +372,9 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                     value="protected"
                                     checked={protection === 'protected'}
                                     onChange={(e) => setProtection(e.target.value as 'protected' | 'unprotected')}
-                                    className="form-radio"
+                                    className="accent-intimacy w-4 h-4"
                                   />
-                                  <span className="ml-2 text-sm text-gray-700">Protected</span>
+                                  <span className="ml-2 text-sm text-ink">Protected</span>
                                 </label>
                                 <label className="inline-flex items-center">
                                   <input
@@ -382,23 +383,23 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                     value="unprotected"
                                     checked={protection === 'unprotected'}
                                     onChange={(e) => setProtection(e.target.value as 'protected' | 'unprotected')}
-                                    className="form-radio"
+                                    className="accent-intimacy w-4 h-4"
                                   />
-                                  <span className="ml-2 text-sm text-gray-700">Unprotected</span>
+                                  <span className="ml-2 text-sm text-ink">Unprotected</span>
                                 </label>
                               </div>
                             </div>
                             <div>
-                              <label className="block text-sm font-medium text-gray-600 mb-1">Time</label>
+                              <label className="block text-sm font-medium text-ink-dim mb-1">Time</label>
                               <input
                                 type="time"
                                 value={timeOfDay}
                                 onChange={(e) => setTimeOfDay(e.target.value)}
-                                className="w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+                                className="w-full p-2 text-ink bg-app-surface2 border border-app-border rounded-lg shadow-sm"
                               />
                             </div>
                             <div>
-                              <label className="block text-sm font-medium text-gray-600 mb-1">Satisfaction</label>
+                              <label className="block text-sm font-medium text-ink-dim mb-1">Satisfaction</label>
                               <div className="star-rating flex flex-row-reverse justify-end text-2xl">
                                 {[5, 4, 3, 2, 1].map((value) => (
                                   <div key={value}>
@@ -447,7 +448,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                   setMessage(error instanceof Error ? error.message : 'Failed to update entry');
                                 }
                               }}
-                              className="w-full bg-pink-600 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-pink-700 transition"
+                              className="w-full bg-accent text-white font-bold py-2 px-4 rounded-lg shadow-md hover:opacity-90 transition"
                             >
                               Save Changes
                             </button>
@@ -455,7 +456,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                         ) : (
                           <div className="space-y-2">
                             <div>
-                              <label className="block text-sm font-medium text-gray-600">Protection</label>
+                              <label className="block text-sm font-medium text-ink-dim">Protection</label>
                               <div className="flex items-center space-x-4">
                                 <label className="inline-flex items-center">
                                   <input
@@ -464,9 +465,9 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                     value="protected"
                                     checked={entry.protected === 'protected'}
                                     disabled
-                                    className="form-radio"
+                                    className="accent-intimacy w-4 h-4"
                                   />
-                                  <span className="ml-2 text-sm text-gray-700">Protected</span>
+                                  <span className="ml-2 text-sm text-ink">Protected</span>
                                 </label>
                                 <label className="inline-flex items-center">
                                   <input
@@ -475,25 +476,25 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                     value="unprotected"
                                     checked={entry.protected === 'unprotected'}
                                     disabled
-                                    className="form-radio"
+                                    className="accent-intimacy w-4 h-4"
                                   />
-                                  <span className="ml-2 text-sm text-gray-700">Unprotected</span>
+                                  <span className="ml-2 text-sm text-ink">Unprotected</span>
                                 </label>
                               </div>
                             </div>
                             {entry.time_of_day && (
                               <div>
-                                <label className="block text-sm font-medium text-gray-600">Time</label>
+                                <label className="block text-sm font-medium text-ink-dim">Time</label>
                                 <input
                                   type="time"
                                   value={entry.time_of_day}
                                   disabled
-                                  className="w-full p-2 border border-gray-300 rounded-lg shadow-sm bg-white text-gray-800 font-medium"
+                                  className="w-full p-2 border border-app-border rounded-lg shadow-sm bg-app-elevated text-ink font-medium"
                                 />
                               </div>
                             )}
                             <div>
-                              <label className="block text-sm font-medium text-gray-600">Satisfaction</label>
+                              <label className="block text-sm font-medium text-ink-dim">Satisfaction</label>
                               <div className="flex">
                                 {Array.from({ length: 5 }, (_, i) => (
                                   <svg
@@ -501,7 +502,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 20 20"
                                     fill="currentColor"
-                                    className={`w-5 h-5 ${i < (entry.satisfaction || 0) ? 'text-yellow-400' : 'text-gray-300'}`}
+                                    className={`w-5 h-5 ${i < (entry.satisfaction || 0) ? 'text-yellow-400' : 'text-ink-faint'}`}
                                   >
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                   </svg>
@@ -514,7 +515,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                     ))}
                 </div>              {!editingEntry && entries.filter(e => e.date.split('T')[0] === date.split('T')[0] && e.entry_type === 'sex').length === 0 && !addSex && (
                 <div className="flex items-center justify-between mb-4">
-                  <label htmlFor="add-sex" className="text-sm font-medium text-gray-700">
+                  <label htmlFor="add-sex" className="text-sm font-medium text-ink">
                     Add Sexual Activity?
                   </label>
                   <input
@@ -522,7 +523,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                     id="add-sex"
                     checked={addSex}
                     onChange={(e) => setAddSex(e.target.checked)}
-                    className="h-5 w-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500"
+                    className="h-5 w-5 rounded border-app-border text-accent focus:ring-accent"
                   />
                 </div>
               )}
@@ -531,11 +532,11 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                 <div className="space-y-4 mt-6">
                   {/* Protection */}
                   <div>
-                    <label className="block text-sm font-semibold text-black mb-2">
+                    <label className="block text-sm font-semibold text-ink mb-2">
                       Protection
                     </label>
                     <div className="grid grid-cols-2 gap-4">
-                      <label className={`flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors duration-200 ${protection === 'protected' ? 'border-pink-600 bg-pink-50' : 'border-gray-200 hover:bg-gray-50'}`}>
+                      <label className={`flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors duration-200 ${protection === 'protected' ? 'border-accent bg-accent/10' : 'border-app-border hover:bg-app-surface'}`}>
                         <div className="flex items-center">
                           <input
                             type="radio"
@@ -545,9 +546,9 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                             onChange={(e) => setProtection(e.target.value as 'protected' | 'unprotected')}
                             className="hidden"
                           />
-                          <span className="text-sm font-medium text-gray-900">Protected</span>
+                          <span className="text-sm font-medium text-ink">Protected</span>
                         </div>
-                        <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${protection === 'protected' ? 'border-pink-600 bg-pink-600' : 'border-gray-300'}`}>
+                        <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${protection === 'protected' ? 'border-accent bg-accent' : 'border-app-border'}`}>
                           {protection === 'protected' && (
                             <svg className="w-3 h-3 text-white" viewBox="0 0 12 12">
                               <path fill="currentColor" d="M3.707 5.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4a1 1 0 00-1.414-1.414L5 6.586 3.707 5.293z" />
@@ -555,7 +556,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                           )}
                         </div>
                       </label>
-                      <label className={`flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors duration-200 ${protection === 'unprotected' ? 'border-pink-600 bg-pink-50' : 'border-gray-200 hover:bg-gray-50'}`}>
+                      <label className={`flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors duration-200 ${protection === 'unprotected' ? 'border-accent bg-accent/10' : 'border-app-border hover:bg-app-surface'}`}>
                         <div className="flex items-center">
                           <input
                             type="radio"
@@ -565,9 +566,9 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                             onChange={(e) => setProtection(e.target.value as 'protected' | 'unprotected')}
                             className="hidden"
                           />
-                          <span className="text-sm font-medium text-gray-900">Unprotected</span>
+                          <span className="text-sm font-medium text-ink">Unprotected</span>
                         </div>
-                        <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${protection === 'unprotected' ? 'border-pink-600 bg-pink-600' : 'border-gray-300'}`}>
+                        <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${protection === 'unprotected' ? 'border-accent bg-accent' : 'border-app-border'}`}>
                           {protection === 'unprotected' && (
                             <svg className="w-3 h-3 text-white" viewBox="0 0 12 12">
                               <path fill="currentColor" d="M3.707 5.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4a1 1 0 00-1.414-1.414L5 6.586 3.707 5.293z" />
@@ -582,7 +583,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                   <div>
                     <label
                       htmlFor="time"
-                      className="block text-sm font-semibold text-black mb-1"
+                      className="block text-sm font-semibold text-ink mb-1"
                     >
                       Time
                     </label>
@@ -591,13 +592,13 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                       id="time"
                       value={timeOfDay}
                       onChange={(e) => setTimeOfDay(e.target.value)}
-                      className="w-full p-2 border-2 border-gray-600 rounded-lg shadow-sm text-black bg-gray-50 focus:ring-pink-500 focus:border-pink-500"
+                      className="w-full p-2 border-2 border-app-border rounded-lg shadow-sm text-ink bg-app-surface focus:ring-accent focus:border-accent"
                     />
                   </div>
 
                   {/* Satisfaction */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-ink mb-1">
                       Satisfaction (required)
                     </label>
                     <div className="star-rating text-2xl" role="radiogroup" aria-label="Satisfaction rating">
@@ -631,12 +632,12 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100">
+        <div className="px-6 py-4 border-t border-app-border">
           <button
             type="submit"
             form="entry-form"
             disabled={isSubmitting}
-            className="w-full bg-pink-500 text-white font-semibold py-3 px-6 rounded-xl hover:bg-pink-600 transition-colors disabled:opacity-50 shadow-sm"
+            className="w-full bg-accent text-white font-semibold py-3 px-6 rounded-xl hover:opacity-90 transition-colors disabled:opacity-50 shadow-sm"
           >
             {isSubmitting ? 'Saving…' : 'Save'}
           </button>
@@ -651,7 +652,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
                 <button
                   type="button"
                   onClick={onOpenWellness}
-                  className="flex-1 text-sm text-pink-500 hover:text-pink-700 font-medium text-center py-1.5 rounded-lg hover:bg-pink-50 transition-colors"
+                  className="flex-1 text-sm text-accent hover:opacity-80 font-medium text-center py-1.5 rounded-lg hover:bg-accent/10 transition-colors"
                 >
                   ✏️ Modify wellness
                 </button>
@@ -673,7 +674,7 @@ export default function EntryModal({ date, entries, onClose, onSave, onOpenWelln
               <button
                 type="button"
                 onClick={onOpenWellness}
-                className="w-full mt-3 text-sm text-pink-500 hover:text-pink-700 font-medium text-center py-1.5 rounded-lg hover:bg-pink-50 transition-colors"
+                className="w-full mt-3 text-sm text-accent hover:opacity-80 font-medium text-center py-1.5 rounded-lg hover:bg-accent/10 transition-colors"
               >
                 📓 Log wellness for this day →
               </button>

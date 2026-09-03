@@ -83,31 +83,30 @@ export default function CurrentMonth({ sexStats }: CurrentMonthProps) {
   const count = sexStats?.current_month_count || 0;
 
   return (
-    <div id="current-month" className="mb-4">
+    <div id="current-month" className="mb-5">
       <div
         id="current-month-sex-card-container"
-        className="rounded-2xl overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #e11d48 0%, #be185d 50%, #7c3aed 100%)' }}
+        className="rounded-2xl border border-app-border px-5 py-4"
       >
-        {/* Top row */}
-        <div className="flex items-start justify-between px-5 pt-5 pb-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-white/60">{monthName}</p>
-            <div className="flex items-end gap-2 mt-1">
-              <span className="text-6xl font-black text-white leading-none">{count}</span>
-              <span className="text-base font-semibold text-white/70 mb-1">
-                {count === 1 ? 'time' : 'times'}
-              </span>
-            </div>
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-intimacy/15 border border-intimacy/40 flex items-center justify-center shrink-0">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--app-intimacy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+            </svg>
           </div>
-          <span className="text-4xl mt-1">🔥</span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-ink-faint">{monthName}</p>
+            <p className="font-display leading-none mt-1">
+              <span className="text-2xl font-bold text-ink">{count}</span>{' '}
+              <span className="text-sm font-semibold text-ink-dim">{count === 1 ? 'time' : 'times'}</span>
+            </p>
+          </div>
         </div>
 
-        {/* Message bar */}
         {insightMessage && (
-          <div className="mx-3 mb-3 px-4 py-2 rounded-xl bg-white/15 backdrop-blur-sm">
-            <p className="text-sm font-semibold text-white tracking-wide">{insightMessage}</p>
-          </div>
+          <p className="text-sm font-semibold text-ink-dim mt-3 pt-3 border-t border-app-border">
+            {insightMessage}
+          </p>
         )}
       </div>
     </div>

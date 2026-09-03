@@ -19,6 +19,7 @@ venv/
 ui/.next/
 ui/node_modules/
 ui/.env.local
+ui/tsconfig.tsbuildinfo
 
 # Docker
 *.log

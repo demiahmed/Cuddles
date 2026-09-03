@@ -3,26 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
+  --app-bg: oklch(0.10 0.004 260);
+  --app-bg-elevated: oklch(0.13 0.005 260);
+  --app-surface: oklch(0.155 0.006 260);
+  --app-surface-2: oklch(0.20 0.006 260);
+  --app-border: oklch(0.29 0.007 260);
+  --app-text: oklch(0.97 0.003 260);
+  --app-text-dim: oklch(0.70 0.006 260);
+  --app-text-faint: oklch(0.48 0.006 260);
+  --app-accent: oklch(0.62 0.21 25);
+  --app-period: oklch(0.58 0.21 22);
+  --app-ovulation: oklch(0.75 0.13 195);
+  --app-intimacy: oklch(0.65 0.18 320);
+  --app-wellness: oklch(0.72 0.16 145);
+  --font-display: var(--font-onest);
+  --font-body: var(--font-onest);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app-bg);
+  color: var(--app-text);
 }

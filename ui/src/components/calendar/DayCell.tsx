@@ -1,7 +1,8 @@
 import { Entry, FlowType, ProtectionType, PeriodStats } from '@/types';
-import { WellnessEntry, MOOD_EMOJI, MoodScore } from '@/types/wellness';
+import { WellnessEntry, MOOD_COLOR, MoodScore } from '@/types/wellness';
 import { BloodDrop, getHeartIcon } from '@/components/shared/Icons';
 import { isToday } from '@/utils/date';
+import { getPeriodPrediction } from '@/utils/periodPrediction';
 
 interface DayCellProps {
   date: Date;
@@ -50,20 +51,20 @@ export default function DayCell({
   );
   const shouldShowPredictions = isCurrentDisplayMonth && currentMonthPeriodEntries.length === 0;  const renderIcons = () => {
     const icons: any[] = [];
-    
+
     // Period Icon (Blood Drop)
     if (flow && flow !== 'none') {
       icons.push(
-        <span key="blood" className="inline-flex items-center justify-center h-3.5 w-3.5 mr-0.5">
-          <BloodDrop className="h-full w-full text-red-500" />
+        <span key="blood" className="inline-flex items-center justify-center h-3.5 w-3.5">
+          <BloodDrop className="h-full w-full text-period" />
         </span>
       );
     }
 
     // Sex/Intimacy Icons (Hearts)
     if (sexEntries.length > 0) {
-      const maxIcons = 3;
-      
+      const maxIcons = 2;
+
       const protectedEntries = sexEntries
         .filter((e) => e.protected === 'protected');
       const unprotectedEntries = sexEntries
@@ -76,13 +77,13 @@ export default function DayCell({
         ...unprotectedEntries,
         ...nullProtectedEntries,
       ].slice(0, maxIcons);
-      
+
       const totalEntriesCount = sexEntries.length;
 
       visibleEntries.forEach(
         (entry, idx) => {
           icons.push(
-            <span key={`heart-${idx}`} className="inline-flex items-center justify-center h-3.5 w-3.5 mr-0.5">
+            <span key={`heart-${idx}`} className="inline-flex items-center justify-center h-3.5 w-3.5">
               {getHeartIcon(entry.protected, "h-full w-full")}
             </span>
           );
@@ -94,12 +95,12 @@ export default function DayCell({
         icons.push(
           <span
             key="more"
-            className="text-xs font-bold text-gray-500 leading-none"
+            className="text-[9px] font-bold text-ink-faint leading-none"
           >{`+${totalEntriesCount - maxIcons}`}</span>
         );
       }
     }
-    
+
     return icons;
   };
 
@@ -116,47 +117,41 @@ export default function DayCell({
 
   const tooltip = tooltipParts.length > 0 ? tooltipParts.join(', ') : 'No entries';
 
+  const isPredictedPeriodDay = shouldShowPredictions && isPredictedPeriod;
+  const isPredictedOvulationDay = shouldShowPredictions && isPredictedOvulation;
+
   // Build CSS classes
   const classNames = [
     'day-cell',
+    'rounded-xl',
     'border',
-    'rounded-md',
     'flex',
     'flex-col',
-    'p-2',
+    'justify-between',
+    'px-1.5',
+    'py-1.5',
     'cursor-pointer',
     'transition',
     'relative',
   ];
 
-  // Add prediction classes
-  if (shouldShowPredictions && isPredictedPeriod) {
-    classNames.push('predicted-period');
-  } else if (shouldShowPredictions && isPredictedOvulation) {
-    classNames.push('predicted-ovulation');
-  }
+  const hasLoggedFlow = !!flow && flow !== 'none';
+  const hasAnyLog = hasLoggedFlow || sexEntries.length > 0 || !!wellnessLog?.mood_score;
 
-  // Add today class
   if (today) {
-    classNames.push('today');
-  }
-
-  // Add current month class
-  if (isCurrentMonth) {
-    classNames.push('current-month');
-  }
-
-  // Add visual styling for predictions with thick borders and background colors
-  if (shouldShowPredictions && isPredictedPeriod) {
-    classNames.push('bg-red-200', 'border-4', 'border-red-500', 'shadow-sm');
-  } else if (shouldShowPredictions && isPredictedOvulation) {
-    classNames.push('bg-yellow-200', 'border-4', 'border-yellow-500', 'shadow-sm');
-  } else if (today) {
-    classNames.push('bg-pink-50', 'border-2', 'border-pink-400', 'shadow-inner', 'z-10');
+    classNames.push('border-app-border');
+  } else if (isPredictedPeriodDay) {
+    classNames.push('border-dashed', 'border-period');
+  } else if (isPredictedOvulationDay) {
+    classNames.push('border-2', 'border-ovulation');
+  } else if (hasLoggedFlow) {
+    classNames.push('bg-period/[0.18]', 'border-period/40');
+  } else if (hasAnyLog) {
+    classNames.push('bg-app-surface', 'border-app-border');
   } else if (isCurrentMonth) {
-    classNames.push('border-gray-300', 'hover:bg-pink-50', 'hover:border-pink-200');
+    classNames.push('border-app-border', 'hover:bg-app-surface', 'hover:border-ink-faint');
   } else {
-    classNames.push('border-gray-100', 'opacity-50', 'hover:opacity-75');
+    classNames.push('border-app-border/40', 'opacity-35');
   }
 
   const moodScore = wellnessLog?.mood_score as MoodScore | null | undefined;
@@ -167,33 +162,38 @@ export default function DayCell({
       onClick={() => onClick(date)}
       title={tooltip}
     >
-      {/* Mood dot — top-right corner */}
-      {moodScore && (
-        <span
-          className="absolute top-0.5 right-0.5 text-[10px] leading-none"
-          title={`Mood: ${MOOD_EMOJI[moodScore]}`}
-        >
-          {MOOD_EMOJI[moodScore]}
-        </span>
-      )}
-      <span
-        className={`day-number text-sm leading-none ${
-          (shouldShowPredictions && isPredictedPeriod)
-            ? 'font-semibold text-red-600'
-            : (shouldShowPredictions && isPredictedOvulation)
-              ? 'font-semibold text-yellow-600'
-              : today 
-                ? 'font-semibold text-pink-600' 
-                : isCurrentMonth
-                  ? 'font-medium text-gray-700'
-                  : 'font-light text-gray-400'
-        }`}
-      >
-        {date.getDate()}
-        {shouldShowPredictions && isPredictedPeriod ? ' 🍫' : shouldShowPredictions && isPredictedOvulation ? ' 🌻' : ''}
-      </span>
+      <div className="flex items-start justify-between">
+        {today ? (
+          <span className="day-number w-6 h-6 rounded-full bg-accent text-white text-[13px] font-extrabold flex items-center justify-center leading-none -m-0.5">
+            {date.getDate()}
+          </span>
+        ) : (
+          <span
+            className={`day-number text-[14px] leading-none ${
+              isPredictedPeriodDay
+                ? 'font-bold text-period'
+                : isPredictedOvulationDay
+                  ? 'font-bold text-ovulation'
+                  : hasLoggedFlow
+                    ? 'font-bold text-period'
+                    : isCurrentMonth
+                      ? 'font-semibold text-ink'
+                      : 'font-medium text-ink-faint'
+            }`}
+          >
+            {date.getDate()}
+          </span>
+        )}
+        {moodScore && (
+          <span
+            className="w-2 h-2 rounded-full mt-0.5"
+            style={{ background: MOOD_COLOR[moodScore] }}
+            title={`Mood logged`}
+          />
+        )}
+      </div>
       {renderIcons().length > 0 && (
-        <div className="mt-auto icon-container flex flex-wrap gap-x-0.5">
+        <div className="icon-container flex items-center gap-0.5">
           {renderIcons()}
         </div>
       )}
@@ -201,49 +201,32 @@ export default function DayCell({
   );
 }
 
-// Helper functions for predictions
+// Helper functions for predictions — both derive from the same rolled-forward
+// prediction used by the hero card, so a missed cycle can't leave the calendar
+// highlighting a stale period/ovulation window while the hero shows a current one.
 function usePredictedPeriod(date: Date, periodStats?: PeriodStats | null): boolean {
-  if (!periodStats?.predicted_next || !periodStats.avg_cycle) return false;
-  
-  try {
-    // Parse the GMT date string properly (e.g., "Sun, 19 Oct 2025 00:00:00 GMT")
-    const predictedNext = new Date(periodStats.predicted_next);
-    
-    // Calculate predicted period duration (assume 5 days average)
-    const periodDuration = 5;
-    const periodStart = new Date(predictedNext);
-    const periodEnd = new Date(predictedNext);
-    periodEnd.setDate(periodEnd.getDate() + periodDuration - 1);
-    
-    // Compare dates only (ignore time)
-    const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    const startOnly = new Date(periodStart.getFullYear(), periodStart.getMonth(), periodStart.getDate());
-    const endOnly = new Date(periodEnd.getFullYear(), periodEnd.getMonth(), periodEnd.getDate());
-    
-    return dateOnly >= startOnly && dateOnly <= endOnly;
-  } catch (error) {
-    console.error('Error in usePredictedPeriod:', error);
-    return false;
-  }
+  const prediction = getPeriodPrediction(periodStats ?? null);
+  if (!prediction) return false;
+
+  const periodStart = prediction.nextOccurrence;
+  const periodEnd = new Date(periodStart);
+  periodEnd.setDate(periodEnd.getDate() + prediction.avgPeriodLen - 1);
+
+  const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const startOnly = new Date(periodStart.getFullYear(), periodStart.getMonth(), periodStart.getDate());
+  const endOnly = new Date(periodEnd.getFullYear(), periodEnd.getMonth(), periodEnd.getDate());
+
+  return dateOnly >= startOnly && dateOnly <= endOnly;
 }
 
 function usePredictedOvulation(date: Date, periodStats?: PeriodStats | null): boolean {
-  if (!periodStats?.ovulation_window) return false;
-  
-  try {
-    const [ovulationStart, ovulationEnd] = periodStats.ovulation_window;
-    // Parse the GMT date strings properly (e.g., "Fri, 03 Oct 2025 00:00:00 GMT")
-    const startDate = new Date(ovulationStart);
-    const endDate = new Date(ovulationEnd);
-    
-    // Compare dates only (ignore time)
-    const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    const startOnly = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
-    const endOnly = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
-    
-    return dateOnly >= startOnly && dateOnly <= endOnly;
-  } catch (error) {
-    console.error('Error in usePredictedOvulation:', error);
-    return false;
-  }
+  const prediction = getPeriodPrediction(periodStats ?? null);
+  if (!prediction) return false;
+
+  const { fertileStartDate, fertileEndDate } = prediction;
+  const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const startOnly = new Date(fertileStartDate.getFullYear(), fertileStartDate.getMonth(), fertileStartDate.getDate());
+  const endOnly = new Date(fertileEndDate.getFullYear(), fertileEndDate.getMonth(), fertileEndDate.getDate());
+
+  return dateOnly >= startOnly && dateOnly <= endOnly;
 }

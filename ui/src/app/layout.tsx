@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const onest = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-onest",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Cuddles 🤗",
   description: "Your personal wellness calendar",
   manifest: "/manifest.json",
-  themeColor: "#ec4899",
+  themeColor: "#dd4a2e",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -48,7 +56,7 @@ export const metadata: Metadata = {
       {
         rel: "mask-icon",
         url: "/static/icons/safari-pinned-tab.svg",
-        color: "#ec4899",
+        color: "#dd4a2e",
       },
     ],
   },
@@ -60,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={onest.variable}>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/manifest.json" />
@@ -68,8 +76,8 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/static/icons/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
-        <link rel="mask-icon" href="/static/icons/safari-pinned-tab.svg" color="#ec4899" />
-        <meta name="theme-color" content="#ec4899" />
+        <link rel="mask-icon" href="/static/icons/safari-pinned-tab.svg" color="#dd4a2e" />
+        <meta name="theme-color" content="#dd4a2e" />
         <script dangerouslySetInnerHTML={{
           __html: `
             // Immediate service worker registration - like old HTML version
@@ -86,11 +94,11 @@ export default function RootLayout({
                     const permission = await Notification.requestPermission();
                     console.log('📋 Permission:', permission);
                     
-                    if (permission === 'granted' && 'BPslBjReqITCyxu9e7YchOxRdRv1rwN9xWWTpKd2KsYAOBIz97JtqaYHUQDUD9vOdZZpeybfhq0khvg5S9vyEp8') {
+                    if (permission === 'granted') {
                       try {
                         const subscription = await registration.pushManager.subscribe({
                           userVisibleOnly: true,
-                          applicationServerKey: 'BPslBjReqITCyxu9e7YchOxRdRv1rwN9xWWTpKd2KsYAOBIz97JtqaYHUQDUD9vOdZZpeybfhq0khvg5S9vyEp8'
+                          applicationServerKey: '${process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY}'
                         });
                         
                         // Send to server
@@ -112,7 +120,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body>{children}</body>
+      <body className="font-body">{children}</body>
     </html>
   );
 }

@@ -4,31 +4,74 @@ interface TabNavigationProps {
 }
 
 const TABS = [
-  { key: 'calendar', label: 'Calendar' },
-  { key: 'period',   label: 'Period' },
-  { key: 'intimacy', label: 'Intimacy' },
-  { key: 'wellness', label: 'Wellness' },
+  {
+    key: 'calendar',
+    label: 'Calendar',
+    icon: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </>
+    ),
+  },
+  {
+    key: 'period',
+    label: 'Period',
+    icon: <path d="M12 21.5c4.5-3.6 8-7.4 8-11.6A6 6 0 0 0 12 4a6 6 0 0 0-8 5.9c0 4.2 3.5 8 8 11.6z" />,
+  },
+  {
+    key: 'intimacy',
+    label: 'Intimacy',
+    icon: <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />,
+  },
+  {
+    key: 'wellness',
+    label: 'Wellness',
+    icon: <path d="M3 12h4l2 6 4-14 2 8h6" />,
+  },
 ] as const;
 
 export default function TabNavigation({ activePanel, onTabChange }: TabNavigationProps) {
   return (
-    <div className="mb-6 border-b border-gray-200">
-      <nav className="flex -mb-px overflow-x-auto" aria-label="Tabs">
-        {TABS.map(({ key, label }) => (
+    <nav
+      className="fixed left-0 right-0 bottom-0 z-30 h-[78px] bg-app-elevated border-t border-app-border flex items-center justify-around pb-1.5"
+      aria-label="Tabs"
+    >
+      {TABS.map(({ key, label, icon }) => {
+        const active = activePanel === key;
+        return (
           <button
             key={key}
             onClick={() => onTabChange(key)}
-            className={`tab-btn whitespace-nowrap py-3 px-5 border-b-2 font-semibold text-sm ${
-              activePanel === key
-                ? 'border-pink-600 text-pink-600 bg-pink-50'
-                : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-            }`}
-            aria-current={activePanel === key ? 'page' : undefined}
+            aria-current={active ? 'page' : undefined}
+            className="flex flex-col items-center gap-1"
           >
-            {label}
+            <span
+              className={`flex items-center justify-center w-11 h-7 rounded-2xl transition-colors ${
+                active ? 'bg-accent/[0.18]' : ''
+              }`}
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={active ? 'var(--app-accent)' : 'var(--app-text-dim)'}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {icon}
+              </svg>
+            </span>
+            <span
+              className={`text-[10.5px] font-semibold ${active ? 'text-accent' : 'text-ink-dim'}`}
+            >
+              {label}
+            </span>
           </button>
-        ))}
-      </nav>
-    </div>
+        );
+      })}
+    </nav>
   );
 }

@@ -45,7 +45,7 @@ function ScaleRow({
           className={`flex-1 py-2 rounded-lg text-xs font-semibold border transition-all ${
             value === n
               ? `${activeColor} text-white border-transparent shadow`
-              : 'bg-gray-50 text-gray-500 border-gray-200 hover:bg-gray-100'
+              : 'bg-app-surface text-ink-dim border-app-border hover:bg-app-surface2'
           }`}
         >
           {n}
@@ -60,7 +60,7 @@ function ScaleRow({
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">
+    <h3 className="text-sm font-bold text-ink uppercase tracking-wide mb-3">
       {children}
     </h3>
   );
@@ -129,17 +129,18 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50">
-      <div className="bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col max-h-[92dvh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60">
+      <div className="bg-app-elevated w-full sm:max-w-lg sm:rounded-2xl rounded-t-[28px] shadow-2xl flex flex-col max-h-[92dvh]">
+        <div className="w-10 h-1 rounded-full bg-app-border mx-auto mt-3 sm:hidden" />
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-app-border shrink-0">
           <div>
-            <h2 className="text-lg font-bold text-gray-800">Daily Wellness Log</h2>
-            <p className="text-xs text-gray-400 mt-0.5">{date}</p>
+            <h2 className="text-lg font-bold text-ink">Daily Wellness Log</h2>
+            <p className="text-xs text-ink-faint mt-0.5">{date}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+            className="text-ink-faint hover:text-ink-dim text-2xl leading-none"
             aria-label="Close"
           >
             ×
@@ -160,12 +161,12 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                   onClick={() => setMood(n)}
                   className={`flex-1 flex flex-col items-center py-2.5 rounded-xl border-2 transition-all ${
                     mood === n
-                      ? 'border-pink-500 bg-pink-50 shadow'
-                      : 'border-gray-200 hover:border-pink-200'
+                      ? 'border-accent bg-accent/10 shadow'
+                      : 'border-app-border hover:border-accent/40'
                   }`}
                 >
                   <span className="text-xl">{MOOD_EMOJI[n]}</span>
-                  <span className="text-[10px] text-gray-600 mt-0.5">{MOOD_LABELS[n]}</span>
+                  <span className="text-[10px] text-ink-dim mt-0.5">{MOOD_LABELS[n]}</span>
                 </button>
               ))}
             </div>
@@ -176,12 +177,12 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
             <SectionTitle>Energy & Stress ⚡</SectionTitle>
             <div className="space-y-3">
               <div>
-                <p className="text-xs text-gray-500 mb-1.5">Energy level</p>
-                <ScaleRow value={energy} onChange={setEnergy} labels={ENERGY_LABELS} activeColor="bg-amber-400" />
+                <p className="text-xs text-ink-dim mb-1.5">Energy level</p>
+                <ScaleRow value={energy} onChange={setEnergy} labels={ENERGY_LABELS} activeColor="bg-wellness" />
               </div>
               <div>
-                <p className="text-xs text-gray-500 mb-1.5">Stress level</p>
-                <ScaleRow value={stress} onChange={setStress} labels={STRESS_LABELS} activeColor="bg-violet-500" />
+                <p className="text-xs text-ink-dim mb-1.5">Stress level</p>
+                <ScaleRow value={stress} onChange={setStress} labels={STRESS_LABELS} activeColor="bg-intimacy" />
               </div>
             </div>
           </section>
@@ -191,26 +192,26 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
             <SectionTitle>Sleep 🌙</SectionTitle>
             <div className="flex gap-4 items-end mb-3">
               <div className="flex-1">
-                <p className="text-xs text-gray-500 mb-1.5">Hours slept</p>
-                <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                <p className="text-xs text-ink-dim mb-1.5">Hours slept</p>
+                <div className="flex items-center border border-app-border rounded-lg overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setSleepHours((h) => Math.max(0, (h ?? 7) - 0.5))}
-                    className="px-3 py-2 text-gray-600 hover:bg-gray-100 text-lg"
+                    className="px-3 py-2 text-ink-dim hover:bg-app-surface2 text-lg"
                   >−</button>
-                  <span className="flex-1 text-center font-semibold text-gray-800">
+                  <span className="flex-1 text-center font-semibold text-ink">
                     {sleepHours !== null ? sleepHours : '—'}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSleepHours((h) => Math.min(24, (h ?? 7) + 0.5))}
-                    className="px-3 py-2 text-gray-600 hover:bg-gray-100 text-lg"
+                    className="px-3 py-2 text-ink-dim hover:bg-app-surface2 text-lg"
                   >+</button>
                 </div>
               </div>
             </div>
-            <p className="text-xs text-gray-500 mb-1.5">Sleep quality</p>
-            <ScaleRow value={sleepQuality} onChange={setSleepQuality} labels={SLEEP_Q_LABELS} activeColor="bg-indigo-500" />
+            <p className="text-xs text-ink-dim mb-1.5">Sleep quality</p>
+            <ScaleRow value={sleepQuality} onChange={setSleepQuality} labels={SLEEP_Q_LABELS} activeColor="bg-ovulation" />
           </section>
 
           {/* ── Food ── */}
@@ -224,12 +225,12 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                   onClick={() => setFoodQuality(value)}
                   className={`flex-1 flex flex-col items-center py-2 rounded-xl border-2 transition-all ${
                     foodQuality === value
-                      ? 'border-green-500 bg-green-50 shadow'
-                      : 'border-gray-200 hover:border-green-200'
+                      ? 'border-wellness bg-wellness/10 shadow'
+                      : 'border-app-border hover:border-wellness/40'
                   }`}
                 >
                   <span className="text-lg">{emoji}</span>
-                  <span className="text-[10px] text-gray-600 mt-0.5">{label}</span>
+                  <span className="text-[10px] text-ink-dim mt-0.5">{label}</span>
                 </button>
               ))}
             </div>
@@ -238,7 +239,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               value={foodNotes}
               onChange={(e) => setFoodNotes(e.target.value)}
               rows={2}
-              className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full text-sm text-ink placeholder:text-ink-faint bg-app-surface2 border border-app-border rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </section>
 
@@ -249,16 +250,16 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               <button
                 type="button"
                 onClick={() => setWorkout(!workout)}
-                className={`relative w-10 h-6 rounded-full transition-colors ${workout ? 'bg-pink-500' : 'bg-gray-300'}`}
+                className={`relative w-10 h-6 rounded-full transition-colors ${workout ? 'bg-accent' : 'bg-app-surface2'}`}
               >
-                <span className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${workout ? 'translate-x-4' : ''}`} />
+                <span className={`absolute top-1 left-1 w-4 h-4 bg-app-elevated rounded-full shadow transition-transform ${workout ? 'translate-x-4' : ''}`} />
               </button>
-              <span className="text-sm text-gray-700">Worked out today</span>
+              <span className="text-sm text-ink">Worked out today</span>
             </div>
             {workout && (
               <div className="space-y-3">
                 <div>
-                  <p className="text-xs text-gray-500 mb-2">Type of activity</p>
+                  <p className="text-xs text-ink-dim mb-2">Type of activity</p>
                   <div className="flex flex-wrap gap-1.5">
                     {WORKOUT_TYPES.map((wt) => (
                       <button
@@ -267,8 +268,8 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                         onClick={() => toggleChip(workoutTypes, wt, setWorkoutTypes)}
                         className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
                           workoutTypes.includes(wt)
-                            ? 'bg-pink-500 text-white border-pink-500'
-                            : 'bg-white text-gray-600 border-gray-200 hover:border-pink-300'
+                            ? 'bg-accent text-white border-accent'
+                            : 'bg-app-elevated text-ink-dim border-app-border hover:border-accent/40'
                         }`}
                       >
                         {wt}
@@ -277,7 +278,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <p className="text-xs text-gray-500 shrink-0">Duration (min)</p>
+                  <p className="text-xs text-ink-dim shrink-0">Duration (min)</p>
                   <input
                     type="number"
                     min={5}
@@ -286,7 +287,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                     value={workoutDuration ?? ''}
                     onChange={(e) => setWorkoutDuration(Number(e.target.value) || null)}
                     placeholder="e.g. 45"
-                    className="w-24 text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                    className="w-24 text-sm text-ink placeholder:text-ink-faint bg-app-surface2 border border-app-border rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-accent/40"
                   />
                 </div>
               </div>
@@ -300,16 +301,16 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               <button
                 type="button"
                 onClick={() => setHasPain(!hasPain)}
-                className={`relative w-10 h-6 rounded-full transition-colors ${hasPain ? 'bg-pink-500' : 'bg-gray-300'}`}
+                className={`relative w-10 h-6 rounded-full transition-colors ${hasPain ? 'bg-accent' : 'bg-app-surface2'}`}
               >
-                <span className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${hasPain ? 'translate-x-4' : ''}`} />
+                <span className={`absolute top-1 left-1 w-4 h-4 bg-app-elevated rounded-full shadow transition-transform ${hasPain ? 'translate-x-4' : ''}`} />
               </button>
-              <span className="text-sm text-gray-700">Experiencing pain</span>
+              <span className="text-sm text-ink">Experiencing pain</span>
             </div>
             {hasPain && (
               <div className="space-y-3">
                 <div>
-                  <p className="text-xs text-gray-500 mb-2">Where? (select all that apply)</p>
+                  <p className="text-xs text-ink-dim mb-2">Where? (select all that apply)</p>
                   <div className="flex flex-wrap gap-1.5">
                     {PAIN_LOCATIONS.map((loc) => (
                       <button
@@ -318,8 +319,8 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                         onClick={() => toggleChip(painLocations, loc, setPainLocations)}
                         className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
                           painLocations.includes(loc)
-                            ? 'bg-red-500 text-white border-red-500'
-                            : 'bg-white text-gray-600 border-gray-200 hover:border-red-300'
+                            ? 'bg-period text-white border-period'
+                            : 'bg-app-elevated text-ink-dim border-app-border hover:border-period/40'
                         }`}
                       >
                         {loc}
@@ -329,8 +330,8 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                 </div>
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <p className="text-xs text-gray-500">Pain intensity</p>
-                    <span className="text-xs font-bold text-red-500">{painLevel ?? '—'} / 10</span>
+                    <p className="text-xs text-ink-dim">Pain intensity</p>
+                    <span className="text-xs font-bold text-period">{painLevel ?? '—'} / 10</span>
                   </div>
                   <input
                     type="range"
@@ -338,7 +339,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                     max={10}
                     value={painLevel ?? 1}
                     onChange={(e) => setPainLevel(Number(e.target.value))}
-                    className="w-full accent-red-500"
+                    className="w-full accent-period"
                   />
                 </div>
                 <textarea
@@ -346,7 +347,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                   value={painNotes}
                   onChange={(e) => setPainNotes(e.target.value)}
                   rows={2}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300"
+                  className="w-full text-sm text-ink placeholder:text-ink-faint bg-app-surface2 border border-app-border rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-accent/40"
                 />
               </div>
             )}
@@ -355,7 +356,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
           {/* ── Partner ── */}
           <section>
             <SectionTitle>Partner & Connection 💕</SectionTitle>
-            <p className="text-xs text-gray-500 mb-2.5">How did your partner treat you today?</p>
+            <p className="text-xs text-ink-dim mb-2.5">How did your partner treat you today?</p>
             <div className="flex gap-2 justify-between">
               {([
                 { n: 1, emoji: '😞', label: 'Rough' },
@@ -370,12 +371,12 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
                   onClick={() => setPartnerRating(partnerRating === n ? null : n)}
                   className={`flex-1 flex flex-col items-center py-2.5 rounded-xl border-2 transition-all ${
                     partnerRating === n
-                      ? 'border-rose-400 bg-rose-50 shadow'
-                      : 'border-gray-200 hover:border-rose-200'
+                      ? 'border-intimacy bg-intimacy/10 shadow'
+                      : 'border-app-border hover:border-intimacy/40'
                   }`}
                 >
                   <span className="text-xl">{emoji}</span>
-                  <span className="text-[10px] text-gray-600 mt-0.5">{label}</span>
+                  <span className="text-[10px] text-ink-dim mt-0.5">{label}</span>
                 </button>
               ))}
             </div>
@@ -389,18 +390,18 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full text-sm text-ink placeholder:text-ink-faint bg-app-surface2 border border-app-border rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </section>
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-4 border-t border-gray-100 shrink-0 space-y-2">
+        <div className="px-5 py-4 border-t border-app-border shrink-0 space-y-2">
           <div className="flex gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-50"
+              className="flex-1 py-2.5 rounded-xl border border-app-border text-ink-dim text-sm font-semibold hover:bg-app-surface"
             >
               Cancel
             </button>
@@ -408,7 +409,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex-2 py-2.5 px-6 rounded-xl bg-pink-500 text-white text-sm font-bold hover:bg-pink-600 disabled:opacity-60 transition-colors"
+              className="flex-2 py-2.5 px-6 rounded-xl bg-accent text-white text-sm font-bold hover:opacity-90 disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : 'Save Log'}
             </button>
@@ -418,7 +419,7 @@ export default function WellnessForm({ date, existing, onClose, onSaved, onDelet
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="w-full py-2 rounded-xl text-sm font-medium text-red-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-50 transition-colors"
+              className="w-full py-2 rounded-xl text-sm font-medium text-period hover:opacity-80 hover:bg-period/10 disabled:opacity-50 transition-colors"
             >
               {deleting ? 'Deleting…' : '🗑 Delete this log'}
             </button>

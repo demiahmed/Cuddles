@@ -12,6 +12,11 @@ RUN npm install
 # Copy source code
 COPY . .
 
+# NEXT_PUBLIC_* vars are inlined into the client bundle at build time, so this
+# must be passed as a build ARG (not just a runtime `environment:` var).
+ARG NEXT_PUBLIC_VAPID_PUBLIC_KEY
+ENV NEXT_PUBLIC_VAPID_PUBLIC_KEY=$NEXT_PUBLIC_VAPID_PUBLIC_KEY
+
 # Build the application
 RUN npm run build
 

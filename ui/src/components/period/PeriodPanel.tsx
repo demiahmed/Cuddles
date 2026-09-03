@@ -1,4 +1,5 @@
 import { PeriodStats } from '@/types';
+import { getPeriodPrediction } from '@/utils/periodPrediction';
 import CycleChart from './CycleChart';
 
 interface PeriodPanelProps {
@@ -7,7 +8,7 @@ interface PeriodPanelProps {
 
 export default function PeriodPanel({ stats }: PeriodPanelProps) {
   if (!stats) {
-    return <div className="text-gray-400 text-sm py-8 text-center">Loading…</div>;
+    return <div className="text-ink-faint text-sm py-8 text-center">Loading…</div>;
   }
 
   const avgDuration =
@@ -18,20 +19,21 @@ export default function PeriodPanel({ stats }: PeriodPanelProps) {
         ).toFixed(1)
       : 'N/A';
 
-  const statCard = (label: string, value: string, icon: string, color: string) => (
-    <div className={`rounded-2xl border-2 p-4 text-center ${color}`}>
-      <span className="text-2xl">{icon}</span>
-      <p className="text-xs font-semibold uppercase tracking-wide mt-2 mb-0.5 opacity-60">{label}</p>
-      <p className="text-xl font-bold">{value}</p>
+  const prediction = getPeriodPrediction(stats);
+
+  const statCard = (label: string, value: string, color: string) => (
+    <div className="rounded-[18px] border border-app-border bg-app-surface p-4">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-ink-faint mb-1">{label}</p>
+      <p className={`font-display text-xl font-bold ${color}`}>{value}</p>
     </div>
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {statCard('Avg cycle length', stats.avg_cycle ? `${stats.avg_cycle} days` : 'N/A', '🔄', 'bg-purple-50 border-purple-200 text-purple-900')}
-        {statCard('Avg period duration', `${avgDuration} days`, '🌹', 'bg-rose-50 border-rose-200 text-rose-900')}
-        {statCard('Next period', stats.predicted_next ? new Date(stats.predicted_next).toLocaleDateString('en-GB') : 'N/A', '📅', 'bg-blue-50 border-blue-200 text-blue-900')}
+        {statCard('Avg cycle length', stats.avg_cycle ? `${stats.avg_cycle} days` : 'N/A', 'text-ink')}
+        {statCard('Avg period duration', `${avgDuration} days`, 'text-period')}
+        {statCard('Next period', prediction ? prediction.nextOccurrence.toLocaleDateString('en-GB') : 'N/A', 'text-ovulation')}
       </div>
       <CycleChart stats={stats} />
     </div>

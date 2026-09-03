@@ -26,6 +26,8 @@ export interface PeriodStats {
   avg_cycle: number | null;
   predicted_next: string | null;
   ovulation_window?: [string, string] | null;
+  last_period_start?: string | null;
+  avg_period_length?: number | null;
 }
 
 export interface SexStats {
