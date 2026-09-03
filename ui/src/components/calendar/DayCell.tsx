@@ -179,12 +179,12 @@ export default function DayCell({
     >
       <div className="flex items-start justify-between">
         {today ? (
-          <span className="day-number w-6 h-6 rounded-full bg-accent text-white text-[13px] font-extrabold flex items-center justify-center leading-none -m-0.5">
+          <span className="day-number w-7 h-7 rounded-full bg-accent text-white text-[16px] font-extrabold flex items-center justify-center leading-none -m-0.5">
             {date.getDate()}
           </span>
         ) : (
           <span
-            className={`day-number text-[14px] leading-none ${
+            className={`day-number text-[17px] leading-none ${
               isPredictedPeriodDay
                 ? 'font-bold text-period'
                 : isPredictedOvulationDay

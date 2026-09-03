@@ -2,7 +2,18 @@
 
 Your open-source, self-hosted PWA for period, intimacy, and daily wellness tracking — take complete control of your health data. Cuddles is a privacy-first alternative to apps like Flo, built with modern web technologies and designed to work seamlessly across all devices and browsers.
 
-![App Screenshots](./screenshot.png)
+<table>
+<tr>
+<td><img src="./docs/screenshots/calendar.png" width="260" alt="Calendar view"/></td>
+<td><img src="./docs/screenshots/period.png" width="260" alt="Period stats and cycle chart"/></td>
+<td><img src="./docs/screenshots/intimacy.png" width="260" alt="Intimacy stats"/></td>
+</tr>
+<tr>
+<td><img src="./docs/screenshots/wellness.png" width="260" alt="Wellness log and trends"/></td>
+<td><img src="./docs/screenshots/entry-modal.png" width="260" alt="Log entry modal"/></td>
+<td></td>
+</tr>
+</table>
 
 ## 🌟 Why Cuddles?
 
@@ -11,33 +22,36 @@ Cuddles was born from a desire to give users freedom and control over their sens
 ## ✨ Features
 
 ### 🩸 Period & Cycle Tracking
-- Log flow levels (spotting → heavy) per day with clean visual indicators
+- Log flow levels (spotting → heavy) per day with a color-graduated blood-drop picker
 - Period start/end tracking with full calendar view
-- Smart cycle analysis and period prediction
-- Ovulation window detection and fertility alerts
+- Smart cycle analysis and period prediction, rolled forward across any missed cycles so it never goes stale
+- Ovulation/fertile window detection, highlighted directly on the calendar grid
 
 ### 💕 Intimacy Tracking
 - Log intimate moments with protection status, time of day, and satisfaction rating
 - Multiple entries per day supported
-- Intimacy pattern stats and trends
+- Intimacy pattern stats, streaks, and monthly activity chart
 
-### 📓 Daily Wellness Log *(new in v1.0)*
-- One log per day: mood, energy, stress, sleep, food quality, workout, and pain
+### 📓 Daily Wellness Log
+- One log per day: mood, energy, stress, sleep, food quality, workout, pain, and partner rating
 - Calendar mood dots — see your emotional history at a glance
-- 60-day charts: mood & vitals, sleep trends, correlation insights
+- Mood/vitals, sleep, and correlation-insight charts with a 14D/30D/90D/6M/1Y range picker (pinch or scroll to zoom)
 - Log wellness for any past date directly from the calendar
 - PWA home-screen shortcut straight to wellness logging
 
 ### 📅 Smart Calendar
 - Unified view: period, intimacy, and wellness all in one grid
-- Predicted period days 🍫 and ovulation window 🌻 highlighted
+- Predicted period and fertile-window days highlighted with their own border style
+- Days with logged entries get a soft gradient "shimmer" border instead of a flat line
 - Tap any day to log or edit everything from one place
 
 ### 🔔 Intelligent Push Notifications
-- **9:00 AM** — Period/ovulation reminders when relevant
-- **1:00 PM** — Context-aware health and nutrition tips
-- **6:30 PM** — Intimacy encouragement based on your patterns
-- **9:30 PM** — Wellness reminder if today's log is missing; achievement celebration if it's done
+- Four configurable daily windows — by default: morning period/ovulation reminders, midday health tips, evening intimacy encouragement, and a bedtime wellness reminder (or achievement celebration if today's log is already done)
+- Custom notification icon and a dedicated monochrome status-bar badge
+
+### 🎨 Interface
+- Dark, high-contrast UI designed for a phone screen first, with the calendar's "at a glance" icon system (flow, protection, mood) carried through every view
+- A from-scratch PWA icon set — home-screen icon, maskable Android icons, iOS splash screens, and app shortcuts — instead of a generic emoji
 
 ### 🔒 Privacy & Infrastructure
 - All data stored locally in your own SQLite database — no external tracking
@@ -47,13 +61,13 @@ Cuddles was born from a desire to give users freedom and control over their sens
 
 ## 🛠️ Tech Stack
 
-![Next.js](https://img.shields.io/badge/Next.js-14.2-black?logo=next.js)
-![Flask](https://img.shields.io/badge/Flask-3.0-blue?logo=flask)
-![SQLite](https://img.shields.io/badge/SQLite-3.46-lightgrey?logo=sqlite)
+![Next.js](https://img.shields.io/badge/Next.js-13-black?logo=next.js)
+![Flask](https://img.shields.io/badge/Flask-2.3-blue?logo=flask)
+![SQLite](https://img.shields.io/badge/SQLite-lightgrey?logo=sqlite)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)
 
-**Frontend**: Next.js 14, React 18, TypeScript, Tailwind CSS, Service Workers  
-**Backend**: Flask 3.0, Python 3.11, SQLite, APScheduler, VAPID Push Notifications  
+**Frontend**: Next.js 13 (App Router), React 18, TypeScript, Tailwind CSS, Chart.js, Service Workers  
+**Backend**: Flask 2.3, Python 3.9, SQLite, APScheduler, VAPID Push Notifications  
 **Infrastructure**: Docker Compose, Health Checks, Automated Backups  
 **PWA**: Service Worker, Web App Manifest, Push API, App Shortcuts
 
@@ -92,9 +106,9 @@ Cuddles was born from a desire to give users freedom and control over their sens
    | `VAPID_PUBLIC_KEY` | ✅ | Public key from step 2 |
    | `VAPID_PRIVATE_KEY` | ✅ | Private key from step 2 |
    | `VAPID_EMAIL` | ✅ | Your email (sent to push services) |
-   | `SECRET_KEY` | ✅ | A long random string for Flask sessions |
+   | `SECRET_KEY` | recommended | A long random string for Flask sessions (falls back to an insecure dev key if unset) |
    | `TZ` | — | Your timezone, e.g. `America/New_York` (default: `Asia/Singapore`) |
-   | `NOTIFICATION_TIMES` | — | Four `HH:MM` notification slots (default: `09:00,13:00,18:30,21:30`) |
+   | `NOTIFICATION_TIMES` | — | Four `HH:MM` notification slots (default: `08:30,15:00,19:45`) |
    | `BACKUP_RETENTION_DAYS` | — | Days of daily backups to keep (default: `7`) |
 
 4. **Start the app**:
@@ -123,6 +137,11 @@ Cuddles was born from a desire to give users freedom and control over their sens
 3. **Access**:
    - UI: `http://localhost:3000` (Next.js hot reload)
    - API: `http://localhost:8500` (Flask debug mode)
+
+4. **Seed sample data** (optional, for local testing):
+   ```bash
+   python scripts/ingest_data.py --fake --num-period-cycles 20 --num-sex-entries 50
+   ```
 
 ---
 
@@ -198,7 +217,10 @@ docker-compose down && docker-compose up -d --build
 | `scripts/deploy.sh` | Build and start production containers |
 | `scripts/dev.sh` | Start development environment |
 | `scripts/backup.sh` | Trigger a manual database backup |
+| `scripts/ingest_data.py` | Import a Flo export, or generate realistic fake data for local testing |
 | `scripts/pwa-cross-browser-check.sh` | PWA compatibility check |
+| `scripts/test-pwa-interactive.sh` | Interactive PWA install/offline testing |
+| `scripts/test-ios-push.sh` | iOS push notification testing |
 
 ---
 
