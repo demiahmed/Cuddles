@@ -18,7 +18,7 @@ COPY requirements.txt .
 # Create venv and install dependencies
 RUN python -m venv /opt/venv && \
     . /opt/venv/bin/activate && \
-    pip install --no-cache-dir -U pip setuptools wheel && \
+    pip install --no-cache-dir -U pip "setuptools<81" wheel && \
     pip install --no-cache-dir -r requirements.txt
 
 # Final stage
