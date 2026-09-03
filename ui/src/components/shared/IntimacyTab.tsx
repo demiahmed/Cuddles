@@ -59,7 +59,7 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
 
 function TimeField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <label className="flex items-center gap-3 rounded-xl border-2 border-app-border px-4 py-3 cursor-pointer hover:border-intimacy/40 transition-colors">
+    <div className="relative flex items-center gap-3 rounded-xl border-2 border-app-border px-4 py-3 hover:border-intimacy/40 transition-colors">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-intimacy shrink-0">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7v5l3 3" />
@@ -67,13 +67,17 @@ function TimeField({ value, onChange }: { value: string; onChange: (v: string) =
       <span className={`text-sm font-semibold flex-1 ${value ? 'text-ink' : 'text-ink-faint'}`}>
         {value || 'Set a time (optional)'}
       </span>
+      {/* Real, full-size input overlaid invisibly (not sr-only/1px) so desktop browsers
+          can still target its native hour/minute segments and picker affordance — a
+          near-zero-size input works on mobile (any tap opens the full picker) but
+          leaves desktop Chrome with nothing real to click. */}
       <input
         type="time"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="sr-only"
+        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
       />
-    </label>
+    </div>
   );
 }
 
