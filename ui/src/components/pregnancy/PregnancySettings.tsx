@@ -93,7 +93,7 @@ export default function PregnancySettings({ pregnancy, onChanged }: PregnancySet
             <button
               onClick={() => run(() => updatePregnancyDating(basis, date, basis === 'test' ? undefined : testDate || undefined))}
               disabled={busy || !date}
-              className="w-full rounded-xl bg-accent/[0.18] text-accent font-semibold text-sm py-2.5 disabled:opacity-60"
+              className="w-full rounded-xl bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] text-accent font-semibold text-sm py-2.5 disabled:opacity-60"
             >
               Update dating
             </button>

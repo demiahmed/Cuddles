@@ -61,7 +61,7 @@ export default function KickCard({ kicks, onChanged }: KickCardProps) {
         {recent.map((r, i) => (
           <div key={r.date} className="flex-1 flex flex-col items-center justify-end gap-1 h-full">
             <div
-              className={`w-full rounded-sm ${i === recent.length - 1 ? 'bg-accent' : 'bg-accent/40'}`}
+              className={`w-full rounded-sm ${i === recent.length - 1 ? 'bg-accent' : 'bg-[color-mix(in_srgb,var(--app-accent)_40%,transparent)]'}`}
               style={{ height: `${Math.max(r.count ? 12 : 3, (r.count / max) * 100)}%` }}
               title={`${r.date}: ${r.count}`}
             />

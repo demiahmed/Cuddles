@@ -160,7 +160,7 @@ export default function BabyNebula({ week, className }: BabyNebulaProps) {
 
     const uniforms = {
       uTime: { value: 0 },
-      uSize: { value: 5.5 },
+      uSize: { value: 8 },
       uPixelRatio: { value: pixelRatio },
       uMix: { value: 0 },
       uSwirl: { value: 0 },

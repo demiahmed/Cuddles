@@ -41,7 +41,7 @@ export default function ChecklistCard({ items = [], onChanged }: ChecklistCardPr
             key={t.kind}
             onClick={() => setKind(t.kind)}
             className={`flex-1 rounded-lg py-1.5 text-sm font-semibold ${
-              kind === t.kind ? 'bg-accent/[0.18] text-accent' : 'text-ink-dim'
+              kind === t.kind ? 'bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] text-accent' : 'text-ink-dim'
             }`}
           >
             {t.label}
@@ -92,7 +92,7 @@ export default function ChecklistCard({ items = [], onChanged }: ChecklistCardPr
         />
         <button
           onClick={() => text.trim() && run(async () => { await addChecklistItem(kind, text); setText(''); })}
-          className="rounded-xl bg-accent/[0.18] text-accent font-semibold text-sm px-4"
+          className="rounded-xl bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] text-accent font-semibold text-sm px-4"
         >
           Add
         </button>

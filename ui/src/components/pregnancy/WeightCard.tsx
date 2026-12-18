@@ -102,7 +102,7 @@ export default function WeightCard({ weights = [], onChanged }: WeightCardProps)
         <button
           onClick={submit}
           disabled={busy}
-          className="rounded-xl bg-accent/[0.18] text-accent font-semibold text-sm px-4 disabled:opacity-60"
+          className="rounded-xl bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] text-accent font-semibold text-sm px-4 disabled:opacity-60"
         >
           Add
         </button>

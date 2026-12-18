@@ -50,14 +50,14 @@ export default function BabyExplorer({ currentWeek }: BabyExplorerProps) {
           <p className="font-display text-3xl font-bold text-ink leading-none">{whole}</p>
         </div>
         {currentWeek !== null && !away && (
-          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-accent/[0.2] px-2.5 py-1 text-[11px] font-bold text-accent">
+          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[color-mix(in_srgb,var(--app-accent)_20%,transparent)] px-2.5 py-1 text-[11px] font-bold text-accent">
             You are here
           </span>
         )}
-        <p className="pointer-events-none absolute bottom-2 left-0 right-0 text-center text-[10.5px] text-ink-faint">
-          Drag to rotate · pinch to zoom · an illustration, not a medical image
-        </p>
-        <p className="pointer-events-none absolute bottom-0.5 right-2 text-[9px] text-ink-faint/70">{FETUS_CREDIT}</p>
+        <div className="pointer-events-none absolute bottom-1.5 left-0 right-0 px-3 text-center leading-tight">
+          <p className="text-[10.5px] text-ink-faint">Drag to rotate · pinch to zoom · an illustration, not a medical image</p>
+          <p className="text-[9px] text-ink-faint opacity-70 mt-0.5">{FETUS_CREDIT}</p>
+        </div>
       </div>
 
       <div className="rounded-[18px] border border-app-border bg-app-surface p-4">
@@ -93,7 +93,7 @@ export default function BabyExplorer({ currentWeek }: BabyExplorerProps) {
               if (week >= 40) setWeek(0);
               setPlaying((p) => !p);
             }}
-            className="flex-1 rounded-2xl bg-accent/[0.18] text-accent font-semibold text-sm py-2.5"
+            className="flex-1 rounded-2xl bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] text-accent font-semibold text-sm py-2.5"
           >
             {playing ? 'Pause' : 'Watch it grow'}
           </button>
