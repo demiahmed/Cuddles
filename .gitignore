@@ -1,6 +1,9 @@
 # Database
 instance/*.db
 instance/backups/
+instance/photos/
+# Dev-only database, photos and seed data (docker-compose.dev.yml)
+instance-dev/
 
 # Environment
 .env

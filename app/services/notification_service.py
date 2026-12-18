@@ -34,6 +34,22 @@ class NotificationService:
         print(f"⏰ Execution time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         
         try:
+            # During pregnancy: no period/ovulation reminders. Send a weekly "week N" nudge.
+            from app.services.pregnancy_service import PregnancyService
+            preg = PregnancyService.get_active()
+            if preg:
+                prog = PregnancyService.progress(preg)
+                if prog['day'] == 0 and prog['week'] > 0:
+                    size = f" Your baby is about the size of a {prog['size']}." if prog['size'] else ""
+                    NotificationService.send_push_notification(
+                        f"Week {prog['week']} 🌱",
+                        f"A new week begins today.{size} {prog['days_to_due']} days to go.",
+                    )
+                else:
+                    print("🤰 Pregnancy active - skipping period/ovulation reminders")
+                print("=" * 80)
+                return
+
             # Get period stats
             print("📊 Calculating period stats...")
             today = datetime.now().date()

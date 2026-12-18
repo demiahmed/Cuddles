@@ -14,6 +14,10 @@ interface CalendarProps {
   onDateSelect: (date: Date) => void;
   periodStats?: PeriodStats | null;
   wellnessLogs?: WellnessEntry[];
+  /** Active pregnancy dating, when pregnancy mode is on */
+  pregnancy?: { lmp_date: string; due_date: string; test_date?: string | null } | null;
+  /** Days (YYYY-MM-DD) that have a bump journal entry */
+  journalDates?: string[];
 }
 
 export default function Calendar({
@@ -23,6 +27,8 @@ export default function Calendar({
   onDateSelect,
   periodStats,
   wellnessLogs = [],
+  pregnancy = null,
+  journalDates = [],
 }: CalendarProps) {
   const [calendarDays, setCalendarDays] = useState<Date[]>([]);
 
@@ -102,6 +108,8 @@ export default function Calendar({
               allEntries={entries}
               currentDisplayDate={currentDisplayDate}
               wellnessLog={wellnessByDate[dateKey] ?? null}
+              pregnancy={pregnancy}
+              hasJournal={journalDates.includes(dateKey)}
             />
           );
         })}

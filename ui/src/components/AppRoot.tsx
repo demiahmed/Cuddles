@@ -1,12 +1,17 @@
 'use client';
 
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 const ServiceWorkerRegistration = dynamic(
   () => import('@/components/ServiceWorkerRegistration'),
   { ssr: false }
 );
+// three.js is only downloaded when the Baby tab is opened
+const PregnancyPanel = dynamic(() => import('@/components/pregnancy/PregnancyPanel'), {
+  ssr: false,
+  loading: () => <div className="text-ink-faint text-sm py-8 text-center">Loading…</div>,
+});
 import Calendar from '@/components/calendar/Calendar';
 import PeriodPanel from '@/components/period/PeriodPanel';
 import IntimacyPanel from '@/components/intimacy/IntimacyPanel';
@@ -17,11 +22,15 @@ import CurrentMonth from '@/components/shared/CurrentMonth';
 import TabNavigation from '@/components/shared/TabNavigation';
 import { Entry, PeriodStats, SexStats } from '@/types';
 import { WellnessEntry } from '@/types/wellness';
+import { PregnancyOverview } from '@/types/pregnancy';
+import PregnancyBanner from '@/components/pregnancy/PregnancyBanner';
+import { fetchPregnancy } from '@/utils/pregnancy';
 import { fetchData, loadData as fetchEntries } from '@/utils/api';
 import { fetchWellnessMonth } from '@/utils/wellness';
 import { formatDate } from '@/utils/date';
 
-type ActivePanel = 'calendar' | 'period' | 'intimacy' | 'wellness';
+type ActivePanel = 'calendar' | 'period' | 'intimacy' | 'wellness' | 'pregnancy';
+const PANELS: ActivePanel[] = ['calendar', 'period', 'intimacy', 'wellness', 'pregnancy'];
 
 export default function AppRoot() {
   // Initialize activePanel with URL parameter detection
@@ -29,7 +38,7 @@ export default function AppRoot() {
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
       const tabParam = urlParams.get('tab') as ActivePanel;
-      if (tabParam && ['calendar', 'period', 'intimacy', 'wellness'].includes(tabParam)) {
+      if (tabParam && PANELS.includes(tabParam)) {
         return tabParam;
       }
     }
@@ -44,6 +53,19 @@ export default function AppRoot() {
   const [periodStats, setPeriodStats] = useState<PeriodStats | null>(null);
   const [sexStats, setSexStats] = useState<SexStats | null>(null);
   const [wellnessLogs, setWellnessLogs] = useState<WellnessEntry[]>([]);
+  const [pregnancy, setPregnancy] = useState<PregnancyOverview | null>(null);
+
+  const refreshPregnancy = useCallback(async () => {
+    try {
+      setPregnancy(await fetchPregnancy());
+    } catch (err) {
+      console.error('Error loading pregnancy data:', err);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPregnancy();
+  }, [refreshPregnancy]);
 
   const loadData = useCallback(async (year: number, month: number) => {
     try {
@@ -94,8 +116,8 @@ export default function AppRoot() {
     const handleUrlChange = () => {
       const urlParams = new URLSearchParams(window.location.search);
       const tabParam = urlParams.get('tab') as ActivePanel;
-      if (tabParam && ['calendar', 'period', 'intimacy', 'wellness'].includes(tabParam)) {
-        setActivePanel(tabParam as ActivePanel);
+      if (tabParam && PANELS.includes(tabParam)) {
+        setActivePanel(tabParam);
       }
     };
 
@@ -149,6 +171,12 @@ export default function AppRoot() {
     loadData(year, month);
   }, [currentDisplayDate, loadData]);
 
+  const predictionsPaused = pregnancy?.predictions_paused ?? false;
+  const journalDates = useMemo(
+    () => (pregnancy?.journal ?? []).map((j) => j.date),
+    [pregnancy?.journal],
+  );
+
   return (
     <div className="min-h-screen bg-app-bg text-ink">
       <ServiceWorkerRegistration />
@@ -170,15 +198,21 @@ export default function AppRoot() {
         <main>
           {activePanel === 'calendar' && (
             <>
-              <SpecialMessage periodStats={periodStats} />
+              {pregnancy?.active ? (
+                <PregnancyBanner pregnancy={pregnancy.active} onOpen={() => handleTabChange('pregnancy')} />
+              ) : (
+                <SpecialMessage periodStats={predictionsPaused ? null : periodStats} />
+              )}
               <CurrentMonth sexStats={sexStats} />
               <Calendar
                 currentDisplayDate={currentDisplayDate}
                 onMonthChange={setCurrentDisplayDate}
                 entries={entries}
                 onDateSelect={handleDateSelect}
-                periodStats={periodStats}
+                periodStats={predictionsPaused ? null : periodStats}
                 wellnessLogs={wellnessLogs}
+                pregnancy={pregnancy?.active ?? null}
+                journalDates={journalDates}
               />
             </>
           )}
@@ -186,6 +220,9 @@ export default function AppRoot() {
           {activePanel === 'intimacy' && <IntimacyPanel stats={sexStats} />}
           {activePanel === 'wellness' && (
             <WellnessPanel onWellnessSaved={handleWellnessSaved} />
+          )}
+          {activePanel === 'pregnancy' && (
+            <PregnancyPanel overview={pregnancy} onRefresh={refreshPregnancy} />
           )}
         </main>
       </div>

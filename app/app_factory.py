@@ -32,7 +32,9 @@ def create_app():
     from app.routes.entries_route import bp as entries_bp
     from app.routes.health_routes import bp as health_bp
     from app.routes.wellness_routes import bp as wellness_bp
+    from app.routes.pregnancy_routes import bp as pregnancy_bp
 
+    app.register_blueprint(pregnancy_bp)
     app.register_blueprint(period_bp)
     app.register_blueprint(sex_bp)
     app.register_blueprint(subscription_bp)

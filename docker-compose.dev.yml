@@ -7,9 +7,12 @@ services:
       - "8500:8500"
     volumes:
       - ./app:/app/app
-      - ./instance:/app/instance
+      # Dev gets its OWN database + photos, never the real ./instance (prod data and backups).
+      # The seed script refuses to run unless CUDDLES_DEV_SEED=1, which only this file sets.
+      - ./instance-dev:/app/instance
       - ./data:/app/data
     environment:
+      - CUDDLES_DEV_SEED=1
       - FLASK_ENV=development
       - FLASK_APP=app.app:app
       - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}

@@ -1,6 +1,8 @@
+type Panel = 'calendar' | 'period' | 'intimacy' | 'wellness' | 'pregnancy';
+
 interface TabNavigationProps {
-  activePanel: 'calendar' | 'period' | 'intimacy' | 'wellness';
-  onTabChange: (panel: 'calendar' | 'period' | 'intimacy' | 'wellness') => void;
+  activePanel: Panel;
+  onTabChange: (panel: Panel) => void;
 }
 
 const TABS = [
@@ -28,6 +30,11 @@ const TABS = [
     key: 'wellness',
     label: 'Wellness',
     icon: <path d="M3 12h4l2 6 4-14 2 8h6" />,
+  },
+  {
+    key: 'pregnancy',
+    label: 'Baby',
+    icon: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" />,
   },
 ] as const;
 

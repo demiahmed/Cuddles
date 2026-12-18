@@ -13,7 +13,11 @@ interface DayCellProps {
   allEntries?: Entry[];
   currentDisplayDate?: Date;
   wellnessLog?: WellnessEntry | null;
+  pregnancy?: { lmp_date: string; due_date: string; test_date?: string | null } | null;
+  hasJournal?: boolean;
 }
+
+const DAY_MS = 86_400_000;
 
 export default function DayCell({
   date,
@@ -24,8 +28,26 @@ export default function DayCell({
   allEntries = [],
   currentDisplayDate = new Date(),
   wellnessLog = null,
+  pregnancy = null,
+  hasJournal = false,
 }: DayCellProps) {
-  
+  // Pregnancy overlay: a "W14" badge on the first day of each gestational week,
+  // and a marker on the due date.
+  let weekBadge: string | null = null;
+  let isDueDate = false;
+  let isTestDate = false;
+  if (pregnancy) {
+    isTestDate = pregnancy.test_date === `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const lmp = new Date(`${pregnancy.lmp_date}T00:00:00`);
+    const dayIndex = Math.round(
+      (new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() - lmp.getTime()) / DAY_MS,
+    );
+    if (dayIndex > 0 && dayIndex <= 280 && dayIndex % 7 === 0) weekBadge = `W${dayIndex / 7}`;
+    const due = new Date(`${pregnancy.due_date}T00:00:00`);
+    isDueDate =
+      due.getFullYear() === date.getFullYear() && due.getMonth() === date.getMonth() && due.getDate() === date.getDate();
+  }
+
   const periodEntries = entries.filter(
     (e) => e.entry_type === 'period_start' || e.entry_type === 'period_end'
   );
@@ -113,6 +135,10 @@ export default function DayCell({
       }`,
     (shouldShowPredictions && isPredictedPeriod) && 'Predicted Period Day',
     (shouldShowPredictions && isPredictedOvulation) && 'Predicted Ovulation Day',
+    weekBadge && `Pregnancy week ${weekBadge.slice(1)} begins`,
+    isTestDate && 'First positive test',
+    isDueDate && 'Due date',
+    hasJournal && 'Journal entry',
   ].filter(Boolean);
 
   const tooltip = tooltipParts.length > 0 ? tooltipParts.join(', ') : 'No entries';
@@ -136,7 +162,7 @@ export default function DayCell({
   ];
 
   const hasLoggedFlow = !!flow && flow !== 'none';
-  const hasAnyLog = hasLoggedFlow || sexEntries.length > 0 || !!wellnessLog?.mood_score;
+  const hasAnyLog = hasLoggedFlow || sexEntries.length > 0 || !!wellnessLog?.mood_score || hasJournal;
 
   // A flat single-tone border reads as "slapped on" against a near-black cell —
   // a thin diagonal highlight sweep (padding-box fill + border-box gradient)
@@ -210,6 +236,14 @@ export default function DayCell({
       {renderIcons().length > 0 && (
         <div className="icon-container flex items-center gap-0.5">
           {renderIcons()}
+        </div>
+      )}
+      {(weekBadge || isDueDate || isTestDate || hasJournal) && (
+        <div className="flex items-center gap-1 text-[9px] font-extrabold leading-none">
+          {weekBadge && <span className="text-accent">{weekBadge}</span>}
+          {isTestDate && <span className="rounded border border-accent px-1 py-px text-accent">+TEST</span>}
+          {isDueDate && <span className="rounded bg-accent px-1 py-px text-white">DUE</span>}
+          {hasJournal && <span className="w-1.5 h-1.5 rounded-full bg-accent" title="Journal entry" />}
         </div>
       )}
     </div>
